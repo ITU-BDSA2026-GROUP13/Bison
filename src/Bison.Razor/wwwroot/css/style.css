@@ -47,10 +47,16 @@ div.page {
   margin: 30px auto;
 }
 
-div.page > h1 {
+div.page > .header {
   background: #6fae86;
-  margin: 0;
   padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+div.page .header h1 {
+  margin: 0;
   color: white;
   letter-spacing: 1px;
   text-shadow: 0 0 3px #3d7050;
@@ -291,4 +297,17 @@ ul.nav li a:hover {
 #commentInputBox textarea {
   resize: none;
   width: 585px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.header h1 {
+    margin: 0;
+}
+
+#secret {
+  margin-left: auto;
 }

@@ -7,7 +7,10 @@
 </head>
 <body>
 <div class=page>
-    <h1><img src="/images/icon1.png" alt="Icon1"/>Bison</h1>
+    <div class="header">
+        <h1><img src="/images/icon1.png" alt="Icon1"/>Bison</h1>
+        <span id="secret"><button></button></span>
+    </div>
 
     <div class=body>
         <partial name="_LoginPartial"/>
@@ -18,6 +21,7 @@
     </div>
 </div>
 
-</body>
+<script src="/js/secret.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)
+</body>
 </html>
