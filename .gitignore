@@ -494,3 +494,7 @@ $RECYCLE.BIN/
 **/.idea/**/projectSettingsUpdater.xml
 **/.idea/**/workspace.xml
 **/.idea/**/projectSettingsUpdater.xml
+
+src/Bison.Razor/wwwroot/images/*
+!src/Bison.Razor/wwwroot/images/icon1.png
+!src/Bison.Razor/wwwroot/images/icon2.png
