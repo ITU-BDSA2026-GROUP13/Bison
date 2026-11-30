@@ -30,13 +30,7 @@ public class ImageIntegrationTests : IDisposable
 
     BisonDBContext CreateContext() => new BisonDBContext(_contextOptions);
 
-    private static ObservationService CreateService(BisonDBContext context)
-    {
-        var unitOfWork = new UnitOfWork(context);
-        var authorService = new AuthorService(unitOfWork);
-        var taxonService = new TaxonService(unitOfWork);
-        return new ObservationService(unitOfWork, new ObservationFilterService(), authorService, taxonService);
-    }
+    
     public void Dispose() => _connection.Dispose();
 
     // Tests for CreateObservation
@@ -187,5 +181,13 @@ public class ImageIntegrationTests : IDisposable
         // Assert
         Assert.NotNull(result);
         Assert.Null(result.ImageFileString);
+    }
+    
+    private static ObservationService CreateService(BisonDBContext context)
+    {
+        var unitOfWork = new UnitOfWork(context);
+        var authorService = new AuthorService(unitOfWork);
+        var taxonService = new TaxonService(unitOfWork);
+        return new ObservationService(unitOfWork, new ObservationFilterService(), authorService, taxonService);
     }
 }
