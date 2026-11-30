@@ -84,8 +84,7 @@ public abstract class ObservationFormPageModel : PageModel
             NewObservation.ImageFile = await SaveImageAsync(validImage);
         }
 
-        var authorId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
-        await observationService.CreateObservation(NewObservation, authorId);
+        await observationService.CreateObservation(NewObservation, User);
         return RedirectToPage();
     }
 }

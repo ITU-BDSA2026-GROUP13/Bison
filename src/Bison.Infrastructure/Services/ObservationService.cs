@@ -60,7 +60,16 @@ public class ObservationService : IObservationService
         return Translater(filterService.FilterAndPaginate(root, all, page));
     }
     
-    //The method for adding an observation to our databse
+    //The method for adding an observation to our database
+    public async Task CreateObservation(ObservationCreateDTO dto, ClaimsPrincipal user)
+    {
+        var authorId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(authorId))
+            throw new ArgumentException("The user does not have a name identifier.", nameof(user));
+
+        await CreateObservation(dto, authorId);
+    }
+
     public async Task CreateObservation(ObservationCreateDTO dto, string authorId)
     {
         Author author = await authorService.GetAuthorById(authorId)
