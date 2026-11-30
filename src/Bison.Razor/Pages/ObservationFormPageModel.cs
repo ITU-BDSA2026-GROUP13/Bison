@@ -36,30 +36,16 @@ public abstract class ObservationFormPageModel : PageModel
             .Select(o => new SelectListItem(o.VernacularName, o.dwc_TaxonId));
     }
 
-    public async Task<IActionResult> OnPostAsync()
-{
-    if (!(User.Identity?.IsAuthenticated ?? false))
+    public static bool IsValidImage(string fileName, long length)
     {
-        return Forbid();
+        var ext = Path.GetExtension(fileName).ToLowerInvariant();
+        return AllowedExtensions.Contains(ext) && length <= MaxImageBytes;
     }
 
-    bool isLoaded = false;
-
-    if (NewObservation.Image is { Length: > 0 })
+    // Saves the picture under a generated name and returns that name
+    private async Task<string> SaveImageAsync(IFormFile image)
     {
-        var ext = Path.GetExtension(NewObservation.Image.FileName).ToLowerInvariant();
-        if (!AllowedExtensions.Contains(ext) || NewObservation.Image.Length > MaxImageBytes)
-        {
-            ModelState.AddModelError("NewObservation.Image", "Only jpg or png, max 15 MB.");
-        }
-
-        if (!ModelState.IsValid)
-        {
-            isLoaded = true;
-            await LoadTaxonOptionsAsync();
-            await LoadPageDataAsync();
-            return Page();
-        }
+        var ext = Path.GetExtension(image.FileName).ToLowerInvariant();
         var fileName = $"{Guid.NewGuid()}{ext}";   // never reuse the client's file name
 
         var env = HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>();
@@ -67,23 +53,39 @@ public abstract class ObservationFormPageModel : PageModel
         Directory.CreateDirectory(dir);
 
         await using var stream = System.IO.File.Create(Path.Combine(dir, fileName));
-        await NewObservation.Image.CopyToAsync(stream);
-
-        NewObservation.ImageFile = fileName;
+        await image.CopyToAsync(stream);
+        return fileName;
     }
-    else
+
+    public async Task<IActionResult> OnPostAsync()
     {
-        if (!ModelState.IsValid && isLoaded)
+        if (!(User.Identity?.IsAuthenticated ?? false))
         {
-            isLoaded = false;
+            return Forbid();
+        }
+
+        //Validate
+        if (NewObservation.Image is { Length: > 0 } image
+            && !IsValidImage(image.FileName, image.Length))
+        {
+            ModelState.AddModelError("NewObservation.Image", "Only jpg or png, max 15 MB.");
+        }
+
+        if (!ModelState.IsValid)
+        {
             await LoadTaxonOptionsAsync();
             await LoadPageDataAsync();
             return Page();
         }
-    }
 
-    var authorId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
-    await observationService.CreateObservation(NewObservation, authorId);
-    return RedirectToPage();
-}
+        //Save the file only when everything else is valid
+        if (NewObservation.Image is { Length: > 0 } validImage)
+        {
+            NewObservation.ImageFile = await SaveImageAsync(validImage);
+        }
+
+        var authorId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+        await observationService.CreateObservation(NewObservation, authorId);
+        return RedirectToPage();
+    }
 }
