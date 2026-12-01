@@ -62,6 +62,13 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     using var context = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    
+    logger.LogInformation("DB connection: {c}", context.Database.GetConnectionString());
+    logger.LogInformation("Known migrations: {m}", string.Join(", ", context.Database.GetMigrations()));
+    logger.LogInformation("Applied migrations: {m}", string.Join(", ", context.Database.GetAppliedMigrations()));
+    logger.LogInformation("Pending migrations: {m}", string.Join(", ", context.Database.GetPendingMigrations()));
+    
     context.Database.Migrate();
     DbInitializer.SeedDatabase(context);
 }
