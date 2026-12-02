@@ -25,10 +25,7 @@ public class UserdataService : IUserDataService
     public async Task<UserDataDTO?> GetUserByIdAsync(string userId)
     {
         var user = await _repo.GetByIdAsync(userId);
-        if (user == null)
-        {
-            return null;
-        }
+        if (user == null) { return null; }
 
         return new UserDataDTO(
             Id: user.Id,

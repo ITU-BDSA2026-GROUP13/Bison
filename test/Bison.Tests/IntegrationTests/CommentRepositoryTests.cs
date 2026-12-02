@@ -143,6 +143,23 @@ public class CommentRepositoryTests : IDisposable
         Assert.Empty(result);
     }
 
+    
+    [Fact]
+    public async Task GetCommentsByAuthor_UnknownAuthor_ReturnsEmptyList()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new CommentRepository(context);
+
+        // Act
+        var result = await repo.GetCommentsByAuthor("does-not-exist");
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Empty(result);
+    }
+    
+
     [Fact]
     public async Task GetCommentsByAuthor()
     {
