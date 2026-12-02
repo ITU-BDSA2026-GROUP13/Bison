@@ -58,8 +58,25 @@ public class ProposalRepository : IProposalRepository
         throw new NotImplementedException();
     }
 
-    public Task DeleteUserData(string authorId, bool allProposals)
+    public async Task DeleteAuthoredAsync(string authorId)
     {
-        throw new NotImplementedException();
+        var proposals = await dbContext.Proposals
+            .Where(p => p.AuthorId == authorId)
+            .ToListAsync();
+        
+        dbContext.Proposals.RemoveRange(proposals);
+    }
+
+    public async Task AnonymizeAuthoredAsync(string authorId)
+    {
+        var proposals = await dbContext.Proposals
+            .Where(p => p.AuthorId == authorId)
+            .ToListAsync();
+
+        foreach (var proposal in proposals)
+        {
+            proposal.Author = null;
+            proposal.AuthorId = null;
+        }
     }
 }

@@ -19,6 +19,8 @@ public interface IObservationRepository
     public void Add(Observation observation);
     Task<Dictionary<string, int>> GetSightingCountsByTaxon();
     
-    public Task DeleteUserData(string authorId, bool allObservations);
+    public Task DeleteAuthoredAsync(string authorId);
+    
+    public Task AnonymizeAuthoredAsync(string authorId);
 
 }

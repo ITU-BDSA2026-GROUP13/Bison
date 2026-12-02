@@ -90,7 +90,6 @@ namespace Bison.Razor.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("AuthorId")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Text")
@@ -269,7 +268,7 @@ namespace Bison.Razor.Migrations
                 {
                     b.HasBaseType("Bison.Post");
 
-                    b.Property<long>("ObservationPostId")
+                    b.Property<long?>("ObservationPostId")
                         .HasColumnType("INTEGER");
 
                     b.HasIndex("ObservationPostId");
@@ -299,7 +298,7 @@ namespace Bison.Razor.Migrations
                 {
                     b.HasBaseType("Bison.Post");
 
-                    b.Property<long>("ObservationPostId")
+                    b.Property<long?>("ObservationPostId")
                         .HasColumnType("INTEGER");
 
                     b.Property<long>("TaxonId")
@@ -317,8 +316,7 @@ namespace Bison.Razor.Migrations
                     b.HasOne("Bison.Author", "Author")
                         .WithMany("Posts")
                         .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Author");
                 });
@@ -388,8 +386,7 @@ namespace Bison.Razor.Migrations
                     b.HasOne("Bison.Observation", "Observation")
                         .WithMany("Comments")
                         .HasForeignKey("ObservationPostId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Bison.Post", null)
                         .WithOne()
@@ -422,8 +419,7 @@ namespace Bison.Razor.Migrations
                     b.HasOne("Bison.Observation", "Observation")
                         .WithMany("Proposals")
                         .HasForeignKey("ObservationPostId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Bison.Post", null)
                         .WithOne()

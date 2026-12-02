@@ -17,7 +17,7 @@ public class AuthorRepository : IAuthorRepository
         return authors.FirstOrDefault(a => a.Id == authorId);
     }
     
-    public async Task DeleteUserData(string authorId)
+    public async Task DeleteUserData(string authorId, bool allData)
     {
         throw new NotImplementedException();
     }

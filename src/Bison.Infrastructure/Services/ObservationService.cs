@@ -91,9 +91,9 @@ public class ObservationService : IObservationService
     {
         return observations.Select(o => new ObservationDTO(
             o.PostId,
-            o.Author.Id,
+            o.Author?.Id ?? "",
             o.Taxon.dwc_TaxonID,
-            o.Author.UserName ?? "",
+            o.Author?.UserName ?? "Deleted User",
             o.Taxon.VernacularName ?? o.Taxon.dwc_TaxonID,
             o.Text,
             o.TimeStamp.ToString("yyyy-MM-dd HH:mm:ss"),

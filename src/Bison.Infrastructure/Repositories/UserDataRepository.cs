@@ -15,5 +15,10 @@ public class UserDataRepository : IUserDataRepository
     {
         return await _userManager.FindByIdAsync(userId);
     }
+
+    public async Task<IdentityResult> DeleteUserByAuthorIdAsync(Author user)
+    {
+        return await _userManager.DeleteAsync(user);
+    }
 }
 

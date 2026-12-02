@@ -12,5 +12,6 @@ public interface IProposalRepository
     
     Task UpdateProposal(Proposal proposal);
     
-    public Task DeleteUserData(string authorId, bool allProposals);
+    public Task DeleteAuthoredAsync(string authorId);
+    public Task AnonymizeAuthoredAsync(string authorId);
 }

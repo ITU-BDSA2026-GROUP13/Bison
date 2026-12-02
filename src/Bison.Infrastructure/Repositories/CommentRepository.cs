@@ -57,8 +57,25 @@ public class CommentRepository : ICommentRepository
         throw new NotImplementedException();
     }
 
-    public Task DeleteUserData(string authorId, bool allComments)
+    public async Task DeleteAuthoredAsync(string authorId)
     {
-        throw new NotImplementedException();
+        var comments = await dbContext.Comments
+            .Where(c => c.AuthorId == authorId)
+            .ToListAsync();
+        
+        dbContext.Comments.RemoveRange(comments);
+    }
+
+    public async Task AnonymizeAuthoredAsync(string authorId)
+    {
+        var comments = await dbContext.Comments
+            .Where(c => c.AuthorId == authorId)
+            .ToListAsync();
+
+        foreach (var comment in comments)
+        {
+            comment.Author = null;
+            comment.AuthorId = null;
+        }
     }
 }

@@ -16,9 +16,4 @@ public class AuthorService : IAuthorService
         return await unitOfWork.authorRepo.GetAuthorById(authorId);
     }
 
-    public async Task DeleteUserData(string authorId, bool allPosts)
-    {
-        throw new NotImplementedException();
-    }
-
 }

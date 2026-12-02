@@ -13,5 +13,7 @@ public interface ICommentRepository
     
     Task UpdateComment(Comment comment);
 
-    public Task DeleteUserData(string authorId, bool allComments);
+    public Task DeleteAuthoredAsync(string authorId);
+    
+    public Task AnonymizeAuthoredAsync(string authorId);
 }

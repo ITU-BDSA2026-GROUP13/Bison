@@ -11,7 +11,16 @@
     @if (Model.Observation != null)
     {
         <p>
-            <strong><a href="/obs/@Model.Observation.AuthorId">@Model.Observation.AuthorName</a></strong>
+            <strong>
+                @if (!string.IsNullOrEmpty(Model.Observation.AuthorId))
+                {
+                    <a href="obs/@Model.Observation.AuthorId">@Model.Observation.AuthorName</a>
+                }
+                else
+                {
+                    @Model.Observation.AuthorName
+                }
+            </strong>
             @Model.Observation.Text
             <small>&mdash; @Model.Observation.TimeStamp</small>
         </p>
@@ -37,7 +46,14 @@
                 <li>
                     <p>
                         <strong>
-                            <a href="/obs/@p.AuthorId">@p.AuthorName</a>
+                            @if (!string.IsNullOrEmpty(p.AuthorId))
+                            {
+                                <a href="obs/@p.AuthorId">@p.AuthorName</a>
+                            }
+                            else
+                            {
+                                @p.AuthorName
+                            }
                         </strong>
                         @p.TaxonName
                         <small>&mdash; @p.TimeStamp</small>
@@ -63,7 +79,14 @@
                 <li>
                     <p>
                         <strong>
-                            <a href="/obs/@cm.AuthorId">@cm.AuthorName</a>
+                            @if (!string.IsNullOrEmpty(cm.AuthorId))
+                            {
+                                <a href="obs/@cm.AuthorId">@cm.AuthorName</a>
+                            }
+                            else
+                            {
+                                @cm.AuthorName
+                            }
                         </strong>
                         @cm.Text
                         <small>&mdash; @cm.TimeStamp</small>
