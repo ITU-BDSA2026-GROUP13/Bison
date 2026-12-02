@@ -142,5 +142,38 @@ public class CommentRepositoryTests : IDisposable
         Assert.NotNull(result);
         Assert.Empty(result);
     }
+
+    [Fact]
+    public async Task GetCommentByAuthor()
+    {
+        //Arrange
+        using var context = CreateContext();
+        var repo = new CommentRepository(context);
+        string authorId = _data.AuthorA.Id;
+
+        //Act
+        var result = await repo.GetCommentsByAuthor(authorId);
+
+        //Assert
+        Assert.NotNull(result);
+        Assert.NotEmpty(result);
+        Assert.Equal("Nice find!", result.First().Text);
+        Assert.Equal(_data.ObservationWithComments.Comments[0].Author.Id, authorId);
+    }
+
+    [Fact]
+    public async Task GetCommentsByAuthor_UnknownAuthor_ReturnsEmptyList()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new CommentRepository(context);
+
+        // Act
+        var result = await repo.GetCommentsByAuthor("does-not-exist");
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Empty(result);
+    }
     
 }
