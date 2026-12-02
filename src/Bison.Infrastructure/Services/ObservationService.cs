@@ -63,7 +63,7 @@ public class ObservationService : IObservationService
     //The method for adding an observation to our databse
     public async Task CreateObservation(ObservationCreateDTO dto, string authorId)
     {
-        Author author = await authorService.GetAuthorByID(authorId)
+        Author author = await authorService.GetAuthorById(authorId)
                     ?? throw new ArgumentException("Unknown author", nameof(authorId));
         Taxon taxon = await taxonService.GetTaxonById(dto.TaxonId)
                     ?? throw new ArgumentException("Unknown taxon", nameof(dto));
