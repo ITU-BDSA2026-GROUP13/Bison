@@ -16,5 +16,10 @@ public class AuthorRepository : IAuthorRepository
         var authors = await dbContext.Authors.ToListAsync();
         return authors.FirstOrDefault(a => a.Id == authorId);
     }
+    
+    public async Task DeleteUserData(string authorId)
+    {
+        throw new NotImplementedException();
+    }
         
 }

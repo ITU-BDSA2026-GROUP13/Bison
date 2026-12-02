@@ -57,4 +57,8 @@ public class CommentRepository : ICommentRepository
         throw new NotImplementedException();
     }
 
+    public Task DeleteUserData(string authorId, bool allComments)
+    {
+        throw new NotImplementedException();
+    }
 }

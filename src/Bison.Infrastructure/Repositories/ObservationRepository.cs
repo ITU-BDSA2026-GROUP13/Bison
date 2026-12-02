@@ -114,4 +114,8 @@ public class ObservationRepository : IObservationRepository
         
     }
 
+    public Task DeleteUserData(string authorId, bool allObservations)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -11,4 +11,6 @@ public interface IProposalRepository
     Task<List<Proposal>> GetProposalsByObsId(long obsId);
     
     Task UpdateProposal(Proposal proposal);
+    
+    public Task DeleteUserData(string authorId, bool allProposals);
 }

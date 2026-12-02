@@ -12,4 +12,6 @@ public interface ICommentRepository
 
     
     Task UpdateComment(Comment comment);
+
+    public Task DeleteUserData(string authorId, bool allComments);
 }

@@ -57,4 +57,9 @@ public class ProposalRepository : IProposalRepository
     {
         throw new NotImplementedException();
     }
+
+    public Task DeleteUserData(string authorId, bool allProposals)
+    {
+        throw new NotImplementedException();
+    }
 }
