@@ -44,6 +44,8 @@ public class MockICommentRepository
         var mock = new Mock<ICommentRepository>();
         mock.Setup(m => m.GetCommentsByObsId(It.IsAny<long>()))
             .ReturnsAsync((long id) => comments.Where(c => c.Observation.PostId == id).ToList());
+
+        mock.Setup(m => m.CreateComment(It.IsAny<Comment>())).Returns(Task.CompletedTask);
         return mock;
     }
 }
