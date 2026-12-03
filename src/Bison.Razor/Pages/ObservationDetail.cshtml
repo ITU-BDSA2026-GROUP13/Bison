@@ -14,7 +14,7 @@
             <strong>
                 @if (!string.IsNullOrEmpty(Model.Observation.AuthorId))
                 {
-                    <a href="obs/@Model.Observation.AuthorId">@Model.Observation.AuthorName</a>
+                    <a href="/obs/@Model.Observation.AuthorId">@Model.Observation.AuthorName</a>
                 }
                 else
                 {
@@ -48,7 +48,7 @@
                         <strong>
                             @if (!string.IsNullOrEmpty(p.AuthorId))
                             {
-                                <a href="obs/@p.AuthorId">@p.AuthorName</a>
+                                <a href="/obs/@p.AuthorId">@p.AuthorName</a>
                             }
                             else
                             {
@@ -81,7 +81,7 @@
                         <strong>
                             @if (!string.IsNullOrEmpty(cm.AuthorId))
                             {
-                                <a href="obs/@cm.AuthorId">@cm.AuthorName</a>
+                                <a href="/obs/@cm.AuthorId">@cm.AuthorName</a>
                             }
                             else
                             {
