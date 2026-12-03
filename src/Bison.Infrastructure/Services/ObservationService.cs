@@ -5,7 +5,6 @@ using Bison.DTOs;
 using Interfaces;
 using Razor.Services.Interfaces;
 using Repository;
-using System.Security.Claims;
 
 public class ObservationService : IObservationService
 {
@@ -60,16 +59,6 @@ public class ObservationService : IObservationService
         return Translater(filterService.FilterAndPaginate(root, all, page));
     }
     
-    //The method for adding an observation to our database
-    public async Task CreateObservation(ObservationCreateDTO dto, ClaimsPrincipal user)
-    {
-        var authorId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (string.IsNullOrWhiteSpace(authorId))
-            throw new ArgumentException("The user does not have a name identifier.", nameof(user));
-
-        await CreateObservation(dto, authorId);
-    }
-
     public async Task CreateObservation(ObservationCreateDTO dto, string authorId)
     {
         Author author = await authorService.GetAuthorById(authorId)
@@ -107,7 +96,7 @@ public class ObservationService : IObservationService
     // dont know if we want to make a new service for it
     public async Task<List<TaxonStatDTO>> GetTaxonStats()
 {
-    var counts = await observationRepository.GetSightingCountsByTaxon();
+    var counts = await unitOfWork.observationRepo.GetSightingCountsByTaxon();
     var taxa = await taxonService.GetTaxonOptions();
 
     // Start from all taxa so birds with 0 sightings are included

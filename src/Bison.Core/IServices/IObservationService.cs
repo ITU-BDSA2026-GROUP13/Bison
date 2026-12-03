@@ -1,7 +1,6 @@
 ﻿namespace Bison.Services.Interfaces;
 
 using Bison.DTOs;
-using System.Security.Claims;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -16,7 +15,7 @@ public interface IObservationService
 
     public Task<List<ObservationDTO>> GetObservationByTaxonAndAuthorAndPage(string? taxonId, string authorId, int page);
 
-    public Task CreateObservation(ObservationCreateDTO NewObservation, ClaimsPrincipal user);
+    public Task CreateObservation(ObservationCreateDTO NewObservation, string authorId);
 
-    public async Task<List<TaxonStatDTO>> GetTaxonStats();
+    public Task<List<TaxonStatDTO>> GetTaxonStats();
 }
