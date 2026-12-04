@@ -17,6 +17,96 @@ public class TaxonServiceTests
         return new TaxonService(unitOfWorkMock.Object);
     }
     
+    // GetTaxonById
+    [Fact]
+    public async Task GetTaxonById_ReturnsTaxonWhenIdExists()
+    {
+        // Arrange
+        var service = getService();
+        
+        // Act
+        var result = await service.GetTaxonById(KnownId);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(KnownName, result.VernacularName);
+    }
+    
+    [Fact]
+    public async Task GetTaxonById_ReturnsNullWhenIdDoesNotExist()
+    {
+        // Arrange
+        var service = getService();
+        
+        // Act
+        var result = await service.GetTaxonById("does-not-exist");
+
+        Assert.Null(result);
+    }
+
+
+    // GetTaxonByVernacularName // THis is not implemented? How does this work?
+    [Fact]
+    public async Task GetTaxonByVernacularName_ReturnsTaxonWhenNameExists()
+    {
+        // Arrange
+        var service = getService();
+
+        // Act
+        var result = await service.GetTaxonByVernacularName(KnownName);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(KnownId, result.dwc_TaxonID);
+    }
+
+    [Fact]
+    public async Task GetTaxonByVernacularName_ReturnsNullWhenNameDoesNotExist()
+    {
+        // Arrange
+        var service = getService();
+
+        // Act
+        var result = await service.GetTaxonByVernacularName("does-not-exist");
+
+        // Assert
+        Assert.Null(result);
+    }
+
+
+    // GetAllTaxons
+    [Fact]
+    public async Task GetAllTaxons_ReturnsAllTaxaIncludingThoseWithoutName()
+    {
+        // Arrange
+        var service = getService();
+        
+        // Act
+        var result = await service.GetAllTaxons();
+
+        // Assert
+        Assert.Equal(2, result.Count);
+        Assert.Contains(result, t => t.dwc_TaxonID == KnownId);
+        Assert.Contains(result, t => t.dwc_TaxonID == IdWithoutName);
+    }
+
+
+    // GetAllTaxonsWithVernacularName
+    [Fact]
+    public async Task GetAllTaxonsWithVernacularName_ReturnsOnlyTaxaWithName()
+    {
+        // Arrange
+        var service = getService();
+
+        // Act
+        var result = await service.GetAllTaxonsWithVernacularName();
+
+        // Assert
+        Assert.Single(result);
+        Assert.Equal(KnownName, result.First().VernacularName);
+    }
+
+
     // GetTaxonOptions
     [Fact]
     public async Task GetTaxonOptions_ReturnsTaxaWithVernacularName()
@@ -60,54 +150,7 @@ public class TaxonServiceTests
         Assert.DoesNotContain(result, o => o.dwc_TaxonId == IdWithoutName);
     }
     
-    // GetTaxonById
-    
-    [Fact]
-    public async Task GetTaxonById_ReturnsTaxonWhenIdExists()
-    {
-        // Arrange
-        var service = getService();
-        
-        // Act
-        var result = await service.GetTaxonById(KnownId);
 
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(KnownName, result.VernacularName);
-    }
-    
-    [Fact]
-    public async Task GetTaxonById_ReturnsNullWhenIdDoesNotExist()
-    {
-        // Arrange
-        var service = getService();
-        
-        // Act
-        var result = await service.GetTaxonById("does-not-exist");
-
-        Assert.Null(result);
-    }
-    
-    // GetTaxonByVernacularName
-    // TODO: Write tests when the method is implemented
-    
-    
-    
-    // GetALlTaxons
-    [Fact]
-    public async Task GetAllTaxons_ReturnsAllTaxaIncludingThoseWithoutName()
-    {
-        // Arrange
-        var service = getService();
-        
-        // Act
-        var result = await service.GetAllTaxons();
-
-        // Assert
-        Assert.Equal(2, result.Count);
-        Assert.Contains(result, t => t.dwc_TaxonID == KnownId);
-        Assert.Contains(result, t => t.dwc_TaxonID == IdWithoutName);
-    }
-    
+    //GetTaxonStats
     
 }
