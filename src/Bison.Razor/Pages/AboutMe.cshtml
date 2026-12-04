@@ -24,6 +24,18 @@
             <li><b>@property.Name:</b> @property.GetValue(Model.UserData)</li>
         }
     </ul>
+    <button type="button" id="forget-me-button">Forget Me!</button>
+    <dialog id="forget-me-dialog">
+        <h2>Forget your account?</h2>
+        <p>Choose what should happen to your posts. THIS ACTION CANNOT BE UNDONE</p>
+        <form method="post" asp-page-handler="DeleteEverything">
+            <button type="submit">Delete my account AND all my posts</button>
+        </form>
+        <form method="post" asp-page-handler="AnonymizePosts">
+            <button type="submit">Delete my account and ANONYMIZE my posts</button>
+        </form>
+        <button type="button" id="forget-me-cancel">Cancel</button>
+    </dialog>
     
     <br/>
     <br/>
@@ -36,7 +48,7 @@
                 <li>
                     <p>
                         <strong>
-                            <a href="@ob.AuthorId">@ob.AuthorName</a>
+                            <a href="/obs/@ob.AuthorId">@ob.AuthorName</a>
                         </strong>
                         <a href="/ob/@ob.ObservationId" style="color: inherit; text-decoration: none;">@ob.Text</a>
                         <small>&mdash; @ob.TimeStamp</small>
@@ -103,3 +115,16 @@
 </div>
 </body>
 </html>
+
+@section Scripts
+{
+    <script>
+        const dialog = document.getElementById("forget-me-dialog");
+    
+        document.getElementById("forget-me-button")
+            ?.addEventListener("click", () => dialog.showModal());
+    
+        document.getElementById("forget-me-cancel")
+            ?.addEventListener("click", () => dialog.close());
+    </script>
+}

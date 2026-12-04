@@ -12,4 +12,8 @@ public interface ICommentRepository
 
     
     Task UpdateComment(Comment comment);
+
+    public Task DeleteAuthoredAsync(string authorId);
+    
+    public Task AnonymizeAuthoredAsync(string authorId);
 }

@@ -6,6 +6,7 @@ using Bison.Services.Interfaces;
 using Core.IServices;
 using DTOs;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
 public class AboutMe : PageModel
@@ -14,6 +15,7 @@ public class AboutMe : PageModel
     private readonly IObservationService _observationService;
     private readonly ICommentService _commentService;
     private readonly IProposalService _proposalService;
+    readonly SignInManager<Author> _signInManager;
 
 
     public string? AuthorId { get; set; }
@@ -28,45 +30,59 @@ public class AboutMe : PageModel
 
 
 
-    public AboutMe(IObservationService observationService, IUserDataService userDataService, ICommentService commentService, IProposalService proposalService)
+    public AboutMe(IObservationService observationService, IUserDataService userDataService, ICommentService commentService, IProposalService proposalService, SignInManager<Author> signInManager)
     {
         _userDataService = userDataService;
         _observationService = observationService;
         _commentService = commentService;
         _proposalService = proposalService;
+        _signInManager = signInManager;
     }
-    public async Task OnGetAsync()
+    public async Task<IActionResult> OnGetAsync(string authorId)
     {
-        await LoadPersonalDataAsync();
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (string.IsNullOrEmpty(currentUserId))
+        {
+            var returnUrl = Url.Page("/AboutMe", new { authorId });
+            return RedirectToPage(
+                "/Account/Login",
+                new { area = "Identity", returnUrl });
+        }
+
+        if (currentUserId != authorId)
+        {
+            return RedirectToPage("/AboutMe", new { authorId = currentUserId });
+        }
+
+        await LoadPersonalDataAsync(authorId);
+        if (UserData == null)
+        {
+            return NotFound();
+        }
+
         await LoadPersonalObservations();
         await LoadPersonalComments();
         await LoadPersonalProposals();
 
-
+        return Page();
     }
 
-    protected async Task LoadPersonalDataAsync()
+    public async Task<IActionResult> OnPostDeleteEverything(string authorId)
     {
-        
-        this.AuthorId = this.RouteData.Values["authorId"]?.ToString();
+        return await DeleteAccountAsync(authorId, true);
+    }
 
-        this.UserData = await _userDataService.GetUserByIdAsync(AuthorId);
+    public async Task<IActionResult> OnPostAnonymizePosts(string authorId)
+    {
+        return await DeleteAccountAsync(authorId, false);
+    }
 
-        var currentUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier);
-        
-        if (currentUserId != null && currentUserId == this.AuthorId)
-        {
-            this.MyPage = true;
-        }
-        else
-        {
-            this.MyPage = false;
-        }
-        
-        if (this.UserData == null)
-        {
-            throw new Exception("Userdata is null");
-        }
+    protected async Task LoadPersonalDataAsync(string authorId)
+    {
+        AuthorId = authorId;
+        UserData = await _userDataService.GetUserByIdAsync(authorId);
+        MyPage = true;
     }
 
     protected async Task LoadPersonalObservations()
@@ -87,7 +103,25 @@ public class AboutMe : PageModel
         this.ProposalData = await _proposalService.GetProposalsByAuthor(AuthorId);
     }
 
-    
+    private async Task<IActionResult> DeleteAccountAsync(string authorId, bool deleteAll)
+    {
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        
+        if (string.IsNullOrEmpty(currentUserId))
+        {
+            return Challenge();
+        }
+
+        if (currentUserId != authorId)
+        {
+            return Forbid();
+        }
+
+        await _userDataService.DeleteUserData(currentUserId, deleteAll);
+        await _signInManager.SignOutAsync();
+
+        return Redirect("/obs");
+    }
 
     
     

@@ -35,7 +35,14 @@
                 <li>
                     <p>
                         <strong>
-                            <a href="@ob.AuthorId">@ob.AuthorName</a>
+                            @if (!string.IsNullOrEmpty(ob.AuthorId))
+                            {
+                                <a href="@ob.AuthorId">@ob.AuthorName</a>
+                            }
+                            else
+                            {
+                                @ob.AuthorName
+                            }
                         </strong>
                         <a href="/ob/@ob.ObservationId" style="color: inherit; text-decoration: none;">@ob.Text</a> <small>&mdash; @ob.TimeStamp</small>
                         <br>

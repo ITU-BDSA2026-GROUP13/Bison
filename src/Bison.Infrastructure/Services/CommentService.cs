@@ -37,8 +37,8 @@ public class CommentService : ICommentService
 
         return comments.Select(c => new CommentDTO(
             c.PostId,
-            c.Author.Id,
-            c.Author.UserName ?? "",
+            c.Author?.Id ?? "",
+            c.Author?.UserName ?? "Deleted User",
             c.Text,
             c.TimeStamp.ToString("yyyy-MM-dd HH:mm:ss")
         )).ToList();
@@ -50,8 +50,8 @@ public class CommentService : ICommentService
 
         return comments.Select(c => new CommentDTO(
             c.PostId,
-            c.Author.Id,
-            c.Author.UserName ?? "",
+            c.Author?.Id ?? "",
+            c.Author?.UserName ?? "Deleted User",
             c.Text,
             c.TimeStamp.ToString("yyyy-MM-dd HH:mm:ss")
         )).ToList();

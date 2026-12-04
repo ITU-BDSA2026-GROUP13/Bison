@@ -16,5 +16,4 @@ public class AuthorRepository : IAuthorRepository
         var authors = await dbContext.Authors.ToListAsync();
         return authors.FirstOrDefault(a => a.Id == authorId);
     }
-        
 }

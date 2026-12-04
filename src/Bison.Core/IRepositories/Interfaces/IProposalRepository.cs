@@ -11,4 +11,7 @@ public interface IProposalRepository
     Task<List<Proposal>> GetProposalsByObsId(long obsId);
     
     Task UpdateProposal(Proposal proposal);
+    
+    public Task DeleteAuthoredAsync(string authorId);
+    public Task AnonymizeAuthoredAsync(string authorId);
 }

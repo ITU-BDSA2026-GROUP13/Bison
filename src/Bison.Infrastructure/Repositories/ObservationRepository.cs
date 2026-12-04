@@ -114,4 +114,25 @@ public class ObservationRepository : IObservationRepository
         
     }
 
+    public async Task DeleteAuthoredAsync(string authorId)
+    {
+        var observations = await dbContext.Observations
+            .Where(o => o.AuthorId == authorId)
+            .ToListAsync();
+        
+        dbContext.Observations.RemoveRange(observations);
+    }
+
+    public async Task AnonymizeAuthoredAsync(string authorId)
+    {
+        var observations = await dbContext.Observations
+            .Where(o => o.AuthorId == authorId)
+            .ToListAsync();
+
+        foreach (var observation in observations)
+        {
+            observation.Author = null;
+            observation.AuthorId = null;
+        }
+    }
 }
