@@ -8,7 +8,8 @@ namespace Bison.Tests.E2E;
 //------------------> dotnet run -lp E2E <-----------------------
 //in the Bison.razor project folder
 
-public class ObservationDetailPageTest : PageTest
+[Collection("E2E")]
+public class ObservationDetailPageTest : MockDatabaseSetup
 {
     private readonly string BaseUrl = "http://localhost:5274"; // Currently http, due to paywright permissions. (UPDATE LATER)
 
