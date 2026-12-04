@@ -45,6 +45,8 @@ public class MockIProposalRepository
         var mock = new Mock<IProposalRepository>();
         mock.Setup(m => m.GetProposalsByObsId(It.IsAny<long>()))
             .ReturnsAsync((long id) => proposals.Where(p => observation.PostId == id).ToList());
+        
+        mock.Setup(m => m.CreateProposal(It.IsAny<Proposal>())).Returns(Task.CompletedTask);;
         return mock;
     }
 }
