@@ -22,7 +22,7 @@ public abstract class MockDatabaseSetup : PageTest
 
         using var context = new BisonDBContext(options);
         context.Database.EnsureDeleted();
-        Console.WriteLine(File.Exists(databasePath));
+        context.Database.Migrate();
         DbInitializer.SeedDatabase(context);
     }
 
