@@ -5,7 +5,8 @@ using static Microsoft.Playwright.Assertions;
 namespace Bison.Tests.E2E;
 
 
-public class PublicTimePageTest : PageTest
+[Collection("E2E")]
+public class PublicTimePageTest : MockDatabaseSetup
 {
     private readonly string BaseUrl = "http://localhost:5274/obs"; // Currently http, due to paywright permissions. (UPDATE LATER)
 
