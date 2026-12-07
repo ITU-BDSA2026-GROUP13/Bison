@@ -37,12 +37,15 @@ public class TaxonRepositoryTests
     [Fact]
     public async Task GetTaxonById_ReturnedCorrectId()
     {
+        // Arrange
         string expected_dwc_TaxonID = "TEST:heron";
         using var context = CreateContext();
         var repo = new TaxonRepository(context);
 
+        // Act
         var result = await repo.GetTaxonById(expected_dwc_TaxonID);
 
+        // Assert
         Assert.NotNull(result);
         Assert.Equal(expected_dwc_TaxonID, result.dwc_TaxonID);
     }
@@ -50,13 +53,119 @@ public class TaxonRepositoryTests
     [Fact]
     public async Task GetTaxonById_UsingNonExistingTaxon()
     {
+        // Arrange
         using var context = CreateContext();
         var repo = new TaxonRepository(context);
 
+        // Act
         var result = await repo.GetTaxonById("lars");
 
+        // Assert
         Assert.Null(result);
     }
     
-    
+    // GetTaxonByVernacularName is not implemented. No tests for for now.
+
+    // GetAllTaxons
+    [Fact]
+    public async Task GetAllTaxons_ReturnsAllTaxons()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new TaxonRepository(context);
+        int expectedCount = context.Taxons.Count();
+
+        // Act
+        var result = await repo.GetAllTaxons();
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(expectedCount, result.Count);
+    }
+
+    [Fact]
+    public async Task GetAllTaxons_OrderedById()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new TaxonRepository(context);
+
+        // Act
+        var result = await repo.GetAllTaxons();
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.True(result[0].TaxonId < result[1].TaxonId);
+        Assert.True(result[1].TaxonId < result.Last().TaxonId);
+    }
+
+    // GetAllTaxonsWithVernacularName
+    [Fact]
+    public async Task GetAllTaxonsWithVernacularName_ReturnsOnlyTaxonsWithVernacularName()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new TaxonRepository(context);
+        string taxonIdForUnnamedTaxon = "TEST:unnamed";
+
+        // Act
+        var result = await repo.GetAllTaxonsWithVernacularName();
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.All(result, t => Assert.NotNull(t.VernacularName));
+        Assert.DoesNotContain(result, t => t.dwc_TaxonID == taxonIdForUnnamedTaxon);
+    }
+
+    [Fact]
+    public async Task GetAllTaxonsWithVernacularName_OrderedByName()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new TaxonRepository(context);
+
+        // Act
+        var result = await repo.GetAllTaxonsWithVernacularName();
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.True(result.First().VernacularName.CompareTo(result.Last().VernacularName) < 0);
+    }
+
+    // GetTaxonOptions
+
+    [Fact]
+    public async Task GetTaxonOptions_ReturnsAllTaxonsWithVernacularName()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new TaxonRepository(context);
+        int expectedCount = context.Taxons.Count(t => t.VernacularName != null);
+
+        // Act
+        var result = await repo.GetTaxonOptions();
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(expectedCount, result.Count);
+    }
+
+    [Fact]
+    public async Task GetTaxonOptions_DTOsAssignedCorrectly()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new TaxonRepository(context);
+        var expectedTaxons = await repo.GetAllTaxonsWithVernacularName();
+        Assert.NotEmpty(expectedTaxons); // Quick Checker
+
+        // Act
+        var result = await repo.GetTaxonOptions();
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(expectedTaxons[0].dwc_TaxonID, result[0].dwc_TaxonId);
+        Assert.Equal(expectedTaxons[0].VernacularName, result[0].VernacularName);
+    }
+
 }

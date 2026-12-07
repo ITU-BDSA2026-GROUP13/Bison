@@ -170,6 +170,23 @@ public class TaxonServiceTests
     }
 
     [Fact]
+    public async Task GetTaxonStats_StatDTOsCreatedProperly()
+    {
+        // Arrange
+        var service = getService();
+
+        // Act
+        var result = await service.GetTaxonStats();
+
+        // Assert
+        var stat = result.First();
+        Assert.IsType<TaxonStatDTO>(stat);
+        Assert.NotNull(stat.dwc_TaxonID); // Contains Id
+        Assert.NotNull(stat.VernacularName); // Contains Name
+        Assert.NotNull(stat.Count); // Contains Count
+    }
+
+    [Fact]
     public async Task GetTaxonStats_OrderedByCount()
     {
         // Arrange
