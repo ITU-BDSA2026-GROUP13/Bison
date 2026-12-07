@@ -45,7 +45,8 @@ public class TaxonServiceTests
     }
 
 
-    // GetTaxonByVernacularName // THis is not implemented? How does this work?
+    // GetTaxonByVernacularName
+    // NOTE: This method is not implemented in the real repo. We are testing the services ability to call a repo, not the actual repo. 
     [Fact]
     public async Task GetTaxonByVernacularName_ReturnsTaxonWhenNameExists()
     {
@@ -85,7 +86,7 @@ public class TaxonServiceTests
         var result = await service.GetAllTaxons();
 
         // Assert
-        Assert.Equal(2, result.Count);
+        Assert.Equal(4, result.Count);
         Assert.Contains(result, t => t.dwc_TaxonID == KnownId);
         Assert.Contains(result, t => t.dwc_TaxonID == IdWithoutName);
     }
@@ -102,8 +103,8 @@ public class TaxonServiceTests
         var result = await service.GetAllTaxonsWithVernacularName();
 
         // Assert
-        Assert.Single(result);
-        Assert.Equal(KnownName, result.First().VernacularName);
+        Assert.Contains(KnownName, result.Select(t => t.VernacularName));
+        Assert.DoesNotContain(result, t => t.dwc_TaxonID == IdWithoutName);
     }
 
 
@@ -118,8 +119,8 @@ public class TaxonServiceTests
         var result = await service.GetTaxonOptions();
         
         // Assert
-        Assert.Single(result);
-        Assert.Equal(KnownName, result.First().VernacularName);
+        Assert.Equal(3, result.Count);
+        Assert.Contains(KnownName, result.Select(r => r.VernacularName));
     }
 
     [Fact]
@@ -132,7 +133,8 @@ public class TaxonServiceTests
         var result = await service.GetTaxonOptions();
 
         // Assert
-        var option = Assert.Single(result);
+        var option = result.FirstOrDefault(o => o.dwc_TaxonId == KnownId);
+        Assert.NotNull(option);
         Assert.Equal(KnownId, option.dwc_TaxonId);
         Assert.Equal(KnownName, option.VernacularName);
     }
@@ -152,5 +154,50 @@ public class TaxonServiceTests
     
 
     //GetTaxonStats
-    
+    [Fact]
+    public async Task GetTaxonStats_ReturnsData()
+    {
+        // Arrange
+        var service = getService();
+        int expectedSightingsOnKnownTaxon = 7; // Based on the mock setup in MockIObservationRepository
+
+        // Act
+        var result = await service.GetTaxonStats();
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(expectedSightingsOnKnownTaxon, result.FirstOrDefault(s => s.dwc_TaxonID == KnownId)?.Count);
+    }
+
+    [Fact]
+    public async Task GetTaxonStats_OrderedByCount()
+    {
+        // Arrange
+        var service = getService();
+        string fakeTaxonId1 = "FakeTaxonId1";
+
+        // Act
+        var result = await service.GetTaxonStats();
+
+        // Assert
+        Assert.Equal(KnownId, result.First().dwc_TaxonID); // Highest count comes first
+        Assert.Contains(result, s => s.dwc_TaxonID == fakeTaxonId1); // Still contains other taxa
+    }
+
+    [Fact]
+    public async Task GetTaxonStats_OrderedByCountAndName()
+    {
+        // Arrange
+        var service = getService();
+        string fakeTaxonId1 = "FakeTaxonId1"; // Name: Alice, Count: 6
+        string fakeTaxonId2 = "FakeTaxonId2"; // Name: Bob, Count: 6
+
+        // Act
+        var result = await service.GetTaxonStats();
+
+        // Assert
+        Assert.Equal(KnownId, result.First().dwc_TaxonID); // Highest count comes first
+        Assert.Equal(fakeTaxonId1, result[1].dwc_TaxonID); // Alice comes before Bob alphabetically
+        Assert.Equal(fakeTaxonId2, result[2].dwc_TaxonID); // Bob is last
+    }
 }

@@ -19,11 +19,28 @@ public class MockITaxonRepository
             dwc_TaxonID = "Anders",
             VernacularName = null
         };
+        var taxon3 = new Taxon
+        {
+            TaxonId = 67,
+            dwc_TaxonID = "FakeTaxonId1",
+            VernacularName = "Alice"
+        };
+        var taxon4 = new Taxon
+        {
+            TaxonId = 68,
+            dwc_TaxonID = "FakeTaxonId2",
+            VernacularName = "Bob"
+        };
+
+
 
         var taxon1Dto = new TaxonOptionDTO(taxon1.dwc_TaxonID, taxon1.VernacularName);
-        var taxons = new List<Taxon> { taxon1, taxon2 };
-        var taxonsWithVerName = new List<Taxon> { taxon1 };
-        var taxonDTOS = new List<TaxonOptionDTO> { taxon1Dto };
+        var taxon3Dto = new TaxonOptionDTO(taxon3.dwc_TaxonID, taxon3.VernacularName);
+        var taxon4Dto = new TaxonOptionDTO(taxon4.dwc_TaxonID, taxon4.VernacularName);
+
+        var taxons = new List<Taxon> { taxon1, taxon2, taxon3, taxon4 };
+        var taxonsWithVerName = new List<Taxon> { taxon1, taxon3, taxon4 };
+        var taxonDTOS = new List<TaxonOptionDTO> { taxon1Dto, taxon3Dto, taxon4Dto };
         var mock = new Mock<ITaxonRepository>();
         
         mock.Setup(m => m.GetTaxonById(It.IsAny<string>()))
@@ -37,6 +54,7 @@ public class MockITaxonRepository
         mock.Setup(m => m.GetAllTaxonsWithVernacularName()).ReturnsAsync(taxonsWithVerName);
 
         mock.Setup(m => m.GetTaxonOptions()).ReturnsAsync(taxonDTOS);
+
 
         return mock;
     }
