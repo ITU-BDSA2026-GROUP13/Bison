@@ -12,8 +12,18 @@ public class MockIUserDataRepository
             {
                 Id = "1",
                 UserName = "User1",
+                NormalizedUserName = "USER1",
                 Email = "User1@fakemail.com",
-                PasswordHash = "1"
+                NormalizedEmail = "USER1@FAKEMAIL.COM",
+                EmailConfirmed = true,
+                PasswordHash = "1",
+                SecurityStamp = "security-stamp-1",
+                ConcurrencyStamp = "concurrency-stamp-1",
+                PhoneNumber = "12345678",
+                PhoneNumberConfirmed = true,
+                TwoFactorEnabled = true,
+                LockoutEnabled = true,
+                AccessFailedCount = 2
 
             },
             new Author()
