@@ -183,7 +183,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     }
 
     [Fact]
-    public async Task Should_Prevent_Addition_Of_Comment_When_Texarea_Empty()
+    public async Task Should_Prevent_Addition_Of_Comment_When_Textarea_Empty()
     {
         //Arrange
         await Login_To_Test_Account();
