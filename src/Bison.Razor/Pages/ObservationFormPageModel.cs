@@ -20,8 +20,6 @@ public abstract class ObservationFormPageModel : PageModel
     private static readonly string[] AllowedExtensions = { ".jpg", ".jpeg", ".png" };
     private const long MaxImageBytes = 15 * 1024 * 1024;
 
-    private static readonly string[] AllowedExtensions = { ".jpg", ".jpeg", ".png" };
-    private const long MaxImageBytes = 15 * 1024 * 1024;
 
     protected ObservationFormPageModel(IObservationService observationService, ITaxonService taxonService)
     {
@@ -65,7 +63,6 @@ public abstract class ObservationFormPageModel : PageModel
         
         if (!ModelState.IsValid)
         {
-            isLoaded = true;
             await LoadTaxonOptionsAsync();
             await LoadPageDataAsync();
             return Page();
