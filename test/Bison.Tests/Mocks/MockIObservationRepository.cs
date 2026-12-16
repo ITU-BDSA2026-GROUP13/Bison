@@ -56,6 +56,16 @@ public class MockIObservationRepository
 
         mock.Setup(m => m.ReadObservation(It.IsAny<long>()))
             .ReturnsAsync((long id) => observations.FirstOrDefault(o => o.PostId == id));
+
+        mock.Setup(m => m.GetSightingCountsByTaxon())
+            .ReturnsAsync(new Dictionary<string, int>
+            {
+                
+                {"FakeTaxonId1", 6},
+                {"FakeTaxonId2", 6},
+                {"MSTSNM:Arter:c68811f4-f785-ea11-aa77-501ac539d1ea", 7}
+            }
+            );
         
         return mock;
     }
