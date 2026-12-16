@@ -10,9 +10,6 @@ public interface ICommentRepository
 
     Task<List<Comment>> GetCommentsByAuthor(string authorId);
 
-    
-    Task UpdateComment(Comment comment);
-
     public Task DeleteAuthoredAsync(string authorId);
     
     public Task AnonymizeAuthoredAsync(string authorId);

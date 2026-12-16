@@ -52,11 +52,6 @@ public class CommentRepository : ICommentRepository
         return response;
     }
 
-    public Task UpdateComment(Comment comment)
-    {
-        throw new NotImplementedException();
-    }
-
     public async Task DeleteAuthoredAsync(string authorId)
     {
         var comments = await dbContext.Comments
