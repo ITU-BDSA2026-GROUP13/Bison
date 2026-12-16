@@ -283,6 +283,9 @@ namespace Bison.Razor.Migrations
                     b.Property<string>("ImageFile")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("LicenseText")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Location")
                         .HasColumnType("TEXT");
 

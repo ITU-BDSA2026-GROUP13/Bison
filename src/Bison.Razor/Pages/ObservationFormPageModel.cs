@@ -36,14 +36,31 @@ public abstract class ObservationFormPageModel : PageModel
             .Select(o => new SelectListItem(o.VernacularName, o.dwc_TaxonId));
     }
 
+    protected async Task LoadLicenseOptionsAsync()
+    {
+        List<string> licenseOptions = new List<string>();
+        licenseOptions.AddRange(new[]
+        {
+            "CC BY 4.0 (Attribution)",
+            "CC BY-SA 4.0 (Attribution-ShareAlike)",
+            "CC BY-ND 4.0 (Attribution-NoDerivatives)",
+            "CC BY-NC 4.0 (Attribution-NonCommercial)",
+            "CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike)",
+            "CC BY-NC-ND 4.0 (Attribution-NonCommercial-NoDerivatives)"
+        });
+
+        NewObservation.LicenseOptions = licenseOptions
+            .Select(l => new SelectListItem(l, l));
+    }
+
     public async Task<IActionResult> OnPostAsync()
 {
     if (!(User.Identity?.IsAuthenticated ?? false))
     {
         return Forbid();
     }
-
-    bool isLoaded = false;
+    
+    // Removed the isLoaded, since it wasn't used for anything
 
     if (NewObservation.Image is { Length: > 0 })
     {
@@ -55,8 +72,8 @@ public abstract class ObservationFormPageModel : PageModel
 
         if (!ModelState.IsValid)
         {
-            isLoaded = true;
             await LoadTaxonOptionsAsync();
+            await LoadLicenseOptionsAsync();
             await LoadPageDataAsync();
             return Page();
         }
@@ -73,10 +90,10 @@ public abstract class ObservationFormPageModel : PageModel
     }
     else
     {
-        if (!ModelState.IsValid && isLoaded)
+        if (!ModelState.IsValid)
         {
-            isLoaded = false;
             await LoadTaxonOptionsAsync();
+            await LoadLicenseOptionsAsync();
             await LoadPageDataAsync();
             return Page();
         }

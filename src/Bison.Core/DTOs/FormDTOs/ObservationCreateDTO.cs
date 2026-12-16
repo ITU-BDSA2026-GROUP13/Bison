@@ -4,9 +4,10 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel.DataAnnotations;
 
-public class ObservationCreateDTO
+public class ObservationCreateDTO : IValidatableObject
 {
     [Required(ErrorMessage = "Choose a taxon")]
     public string TaxonId { get; set; } = "";
@@ -14,12 +15,24 @@ public class ObservationCreateDTO
     [Required(ErrorMessage = "Write a message")]
     public string ObservationText { get; set; } = "";    
     public IFormFile? Image { get; set; }
+    public string? LicenseText { get; set; }
 
-    [BindNever]
+    [BindNever, ValidateNever]
     public string? ImageFile { get; set; }
 
 
-    [BindNever] public IEnumerable<SelectListItem> TaxonOptions { get; set; } = new List<SelectListItem>();
+    [BindNever, ValidateNever] public IEnumerable<SelectListItem> TaxonOptions { get; set; } = new List<SelectListItem>();
+    [BindNever, ValidateNever] public IEnumerable<SelectListItem> LicenseOptions { get; set; } = new List<SelectListItem>();
+    
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (Image is not null && string.IsNullOrWhiteSpace(LicenseText))
+        {
+            yield return new ValidationResult(
+                "Select a license for the image.",
+                new[] { nameof(LicenseText) });
+        }
+    }
 
     /*
    public record ObservationDTO(

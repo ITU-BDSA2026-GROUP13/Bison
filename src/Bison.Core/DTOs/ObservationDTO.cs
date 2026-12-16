@@ -10,5 +10,6 @@ public record ObservationDTO
         string TaxonName,
         string Text,
         string TimeStamp,
-        string? ImageFileString
+        string? ImageFileString,
+        string? ImageLicense
     ); 

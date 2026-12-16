@@ -10,6 +10,7 @@ public class Observation : Post
     public List<Proposal> Proposals { get; set; } = new();
 
     public string? ImageFile { get; set; }
+    public string? LicenseText { get; set; }
 
     public Taxon GetTaxon() => Taxon;
 }
