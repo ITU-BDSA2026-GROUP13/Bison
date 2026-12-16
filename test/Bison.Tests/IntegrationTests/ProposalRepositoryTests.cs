@@ -93,6 +93,28 @@ public class ProposalRepositoryTests
         Assert.True(observationWith0Proposal.Count == 0);
     }
     
+    [Fact]
+    public async Task ReadProposal()
+    {
+        
+    }
+
+    [Fact]
+    public async Task GetProposalsByAuthor()
+    {
+        
+    }
+
+    [Fact]
+    public async Task DeleteAuthoredAsync()
+    {
+        
+    }
+    [Fact]
+    public async Task AnonymizeAuthoredAsync()
+    {
+        
+    }
     
     
     BisonDBContext CreateContext() => new BisonDBContext(_contextOptions);

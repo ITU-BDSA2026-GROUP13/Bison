@@ -3,6 +3,7 @@ namespace Bison.Tests.UnitTests;
 using Bison.Repository;
 using Bison.Tests.Mocks;
 using DTOs;
+using Microsoft.CodeAnalysis.Editing;
 using Moq;
 using Services;
 

@@ -114,4 +114,9 @@ public class CommentServiceTests
         await Assert.ThrowsAsync<ArgumentException>(() => service.AddComment(observationId, authorId, commentDTO));
     }
     
+    [Fact]
+    public async Task GetCommentsByAuthor()
+    {
+        
+    }
 }

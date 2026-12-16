@@ -142,5 +142,17 @@ public class CommentRepositoryTests : IDisposable
         Assert.NotNull(result);
         Assert.Empty(result);
     }
-    
+
+    [Fact(Skip = "TODO")]
+public Task GetCommentsByObsId() => Task.CompletedTask;
+
+[Fact(Skip = "TODO")]
+public Task GetCommentsByAuthor() => Task.CompletedTask;
+
+[Fact(Skip = "TODO")]
+public Task DeleteAuthoredAsync() => Task.CompletedTask;
+
+[Fact(Skip = "TODO")]
+public Task AnonymizeAuthoredAsync() => Task.CompletedTask;
+
 }
