@@ -96,24 +96,80 @@ public class ProposalRepositoryTests
     [Fact]
     public async Task ReadProposal()
     {
-        
+        // Arrange
+        using var context = CreateContext();
+        var repo = new ProposalRepository(context);
+        var expectedProposal = _data.Proposals[0];
+
+        // Act
+        var proposals = await repo.ReadProposal(expectedProposal.PostId);
+
+        // Assert
+        var proposal = Assert.Single(proposals);
+        Assert.Equal(expectedProposal.PostId, proposal.PostId);
+        Assert.Equal("Maybe this one?", proposal.Text);
     }
 
     [Fact]
     public async Task GetProposalsByAuthor()
     {
-        
+        // Arrange
+        using var context = CreateContext();
+        var repo = new ProposalRepository(context);
+
+        // Act
+        var proposals = await repo.GetProposalsByAuthor(_data.AuthorC.Id);
+
+        // Assert
+        var proposal = Assert.Single(proposals);
+        Assert.Equal(_data.Proposals[0].PostId, proposal.PostId);
+        Assert.Equal("Maybe this one?", proposal.Text);
     }
 
     [Fact]
     public async Task DeleteAuthoredAsync()
     {
-        
+        // Arrange
+        using var context = CreateContext();
+        var repo = new ProposalRepository(context);
+        var proposal = _data.Proposals[0];
+        Assert.Single(await repo.GetProposalsByAuthor(_data.AuthorC.Id));
+
+        // Act
+        await repo.DeleteAuthoredAsync(_data.AuthorC.Id);
+        await context.SaveChangesAsync();
+
+        // Assert
+        using var assertContext = CreateContext();
+        var deletedProposal = await assertContext.Proposals
+            .SingleOrDefaultAsync(p => p.PostId == proposal.PostId);
+        Assert.Null(deletedProposal);
     }
+
     [Fact]
     public async Task AnonymizeAuthoredAsync()
     {
-        
+        // Arrange
+        using var context = CreateContext();
+        var repo = new ProposalRepository(context);
+        var proposal = _data.Proposals[0];
+        var savedProposal = await context.Proposals
+            .Include(p => p.Author)
+            .SingleAsync(p => p.PostId == proposal.PostId);
+        Assert.Equal(_data.AuthorC.Id, savedProposal.AuthorId);
+        Assert.NotNull(savedProposal.Author);
+
+        // Act
+        await repo.AnonymizeAuthoredAsync(_data.AuthorC.Id);
+        await context.SaveChangesAsync();
+
+        // Assert
+        using var assertContext = CreateContext();
+        var anonymizedProposal = await assertContext.Proposals
+            .Include(p => p.Author)
+            .SingleAsync(p => p.PostId == proposal.PostId);
+        Assert.Null(anonymizedProposal.AuthorId);
+        Assert.Null(anonymizedProposal.Author);
     }
     
     

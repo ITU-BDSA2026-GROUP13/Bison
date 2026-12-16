@@ -1,5 +1,6 @@
 namespace Bison.Tests.UnitTests;
 
+using System.Reflection;
 using Bison.Repository;
 using Bison.Tests.Mocks;
 using DTOs;
@@ -10,6 +11,7 @@ using Services;
 public class ProposalServiceTests
 {
     ProposalCreateDTO proposalDTO = new ProposalCreateDTO(){TaxonId = "Anders"};
+
     [Fact]
     public async Task GetProposalsByObsId()
     {
@@ -24,6 +26,22 @@ public class ProposalServiceTests
         Assert.NotNull(result);
         Assert.Equal(2, result[0].PostId);
         Assert.Equal(3, result[1].PostId);
+    }
+
+    [Fact]
+    public async Task GetProposalsByAuthor()
+    {
+        //Arrange
+        var unitOfWork = MockIUnitOfWork.GetMock();
+        var service = new ProposalService(unitOfWork.Object);
+        string authorId = "69";
+        //Act
+        List<ProposalDTO> result = await service.GetProposalsByAuthor(authorId);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(2, result.Count);
+        Assert.Equal("Det har jeg også proposal id3", result[1].Text);
     }
 
     [Fact]

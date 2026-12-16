@@ -53,11 +53,6 @@ public class ProposalRepository : IProposalRepository
         return response;
     }
 
-    public Task UpdateProposal(Proposal proposal)
-    {
-        throw new NotImplementedException();
-    }
-
     public async Task DeleteAuthoredAsync(string authorId)
     {
         var proposals = await dbContext.Proposals
