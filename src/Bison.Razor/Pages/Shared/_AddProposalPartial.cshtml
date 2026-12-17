@@ -7,7 +7,7 @@
 {
     <div id="proposalInputBox">
         <form method="post" asp-page-handler="Proposal">
-            <select class="form-select" asp-for="TaxonId" asp-items="Model.TaxonOptions">
+            <select class="form-select" asp-for="TaxonId" asp-items="Model.TaxonOptions" required>
                 <option value="">-- Propose Taxon --</option>
             </select>
             <span asp-validation-for="TaxonId"></span>

@@ -11,7 +11,7 @@
         <form method="post" enctype="multipart/form-data">
             <div class="form-group">
                 <label asp-for="TaxonId">Taxon</label>
-                <select class="form-select" asp-for="TaxonId" asp-items="Model.TaxonOptions">
+                <select class="form-select" asp-for="TaxonId" asp-items="Model.TaxonOptions" required>
                     <option value="">-- Choose Taxon --</option>
                 </select>
                 <span asp-validation-for="TaxonId"></span>
