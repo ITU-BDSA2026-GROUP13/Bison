@@ -383,4 +383,132 @@ public class ObservationRepositoryTests : IDisposable
         // Assert
         Assert.Equal(expectedObservations, result.Count);
     }
+    
+    // Tests for GetObservationssByAuthor
+    [Fact]
+    public async Task GetObservationsByAuthorReturnsCorrectAmount()
+    {
+        //Arrange 
+        using var context = CreateContext();
+        var repo = new ObservationRepository(context);
+        var authorId = _data.AuthorA.Id;
+        int expectedObservations = 35;
+        
+        //Act
+        var result = await repo.GetAllObservationsByAuthor(authorId);
+        
+        //Assert
+        Assert.Equal(expectedObservations, result.Count);
+
+    }
+
+    [Fact]
+    public async Task GetObservationsByAuthorReturnsCorrectValues()
+    {
+        //Arrange
+        using var context = CreateContext();
+        var repo = new ObservationRepository(context);
+        var authorId = _data.AuthorA.Id;
+
+        //The results are not 0,1,2 as one would expect due to sorting by timestamp
+        var expectedText1 = "Heron number 0";
+        var expectedText2 = "Heron number 16";
+        var expectedText3 = "Heron number 32";
+        var failText = "SHOULD_FAIL";
+        
+        
+        //Act
+        var result = await repo.GetAllObservationsByAuthor(authorId);
+        
+        //Assert
+        Assert.Equal(expectedText1, result[0].Text);
+        Assert.Equal(expectedText2, result[1].Text);
+        Assert.Equal(expectedText3, result[2].Text);
+        Assert.NotEqual(failText, result[3].Text);
+    }
+
+    [Fact]
+    public async Task GetSightingCountsByTaxon()
+    {
+        //Arrange
+        using var context = CreateContext();
+        var repo = new ObservationRepository(context);
+        
+        //Act
+        var result = await repo.GetSightingCountsByTaxon();
+        
+        //Assert
+        Assert.Equal(35, result["TEST:heron"]);
+        Assert.Equal(2, result["TEST:swan"]);
+        Assert.Equal(1, result["TEST:unnamed"]);
+    }
+
+    [Fact]
+    public async Task AnonymizeAuthoredAsyncIsNoLongerConnectedToUser()
+    {
+        //Arrange 
+        using var context = CreateContext();
+        var repo = new ObservationRepository(context);
+        var authorId = _data.AuthorA.Id;
+        var beforeAno = await  repo.GetAllObservationsByAuthor(authorId);
+        var observation = beforeAno[0];
+        Assert.NotEmpty(beforeAno);
+        Assert.Equal("Heron number 0", observation.Text);
+       
+        
+        
+        //Act
+        await repo.AnonymizeAuthoredAsync(authorId);
+        await context.SaveChangesAsync();
+        var afterAno = await repo.GetAllObservationsByAuthor(authorId);
+
+        
+        //Assert
+        Assert.Empty(afterAno);
+        
+        using var assertContext = CreateContext();
+        var assertRepo = new ObservationRepository(assertContext);
+        var reloaded = await assertRepo.ReadObservation(observation.PostId);
+
+        Assert.NotNull(reloaded);
+        Assert.Null(reloaded.AuthorId);
+
+        var authorBObservations = await assertRepo.GetAllObservationsByAuthor(_data.AuthorB.Id);
+        Assert.Equal(3, authorBObservations.Count);
+    }
+
+    [Fact]
+    public async Task DeleteAuthoredAsyncRemovesOnlyUsersObservations()
+    {
+        //Arrange 
+        using var context = CreateContext();
+        var repo = new ObservationRepository(context);
+        var authorId = _data.AuthorA.Id;
+        var beforeAno = await repo.GetAllObservationsByAuthor(authorId);
+        var observation = beforeAno[0];
+        Assert.NotEmpty(beforeAno);
+        Assert.Equal("Heron number 0", observation.Text);
+
+
+
+        //Act
+        await repo.DeleteAuthoredAsync(authorId);
+        await context.SaveChangesAsync();
+        var afterAno = await repo.GetAllObservationsByAuthor(authorId);
+
+
+        //Assert
+        Assert.Empty(afterAno);
+
+        using var assertContext = CreateContext();
+        var assertRepo = new ObservationRepository(assertContext);
+        var reloaded = await assertRepo.ReadObservation(observation.PostId);
+
+        Assert.Null(reloaded);
+
+        var authorBObservations = await assertRepo.GetAllObservationsByAuthor(_data.AuthorB.Id);
+        Assert.Equal(3, authorBObservations.Count);
+    }
+
+
 }
