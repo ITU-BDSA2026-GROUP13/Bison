@@ -2,6 +2,7 @@ using Bison;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Playwright;
 using Microsoft.Playwright.Xunit;
 
 //Alle test i en collection kører sekventielt, det er nødvendigt da de nu alle tilgår og kan ÆNDRE samme database.
@@ -12,6 +13,14 @@ public abstract class MockDatabaseSetup : PageTest
     protected string E2ETestEmail = "e2e-user@bison.test";
     protected string E2ETestPassword = "lars67!";
     protected string E2ETestUsername = "Lars";
+    protected string E2ETestEmailForDeletionUser = "e2e-deletion@bison.test";
+    protected string E2ETestPasswordForDeletionUser = "deletionLars67!";
+    protected string E2ETestUsernameForDeletionUser = "deletionLars";
+    protected string E2ETestEmailForAnonymizeUser = "e2e-anonymize@bison.test";
+    protected string E2ETestPasswordForAnonymizeUser = "anonymizeLars67!";
+    protected string E2ETestUsernameForAnonymizeUser = "anonymizeLars";
+    
+    protected readonly string BaseUrl = "http://localhost:5274"; // Currently http, due to paywright permissions. (UPDATE LATER)
 
     public MockDatabaseSetup()
     {
@@ -34,13 +43,36 @@ public abstract class MockDatabaseSetup : PageTest
         {
             Id = "e2e-test-user",
             UserName = E2ETestUsername,
-            NormalizedUserName = "E2E-TEST-USER",
+            NormalizedUserName = E2ETestUsername.ToUpperInvariant(),
             Email = E2ETestEmail,
             NormalizedEmail = E2ETestEmail.ToUpperInvariant(),
             EmailConfirmed = true
         };
+        var testUser2 = new Author
+        {
+            Id = "e2e-test-user-deletion",
+            UserName = E2ETestUsernameForDeletionUser,
+            NormalizedUserName = E2ETestUsernameForDeletionUser.ToUpperInvariant(),
+            Email = E2ETestEmailForDeletionUser,
+            NormalizedEmail = E2ETestEmailForDeletionUser.ToUpperInvariant(),
+            EmailConfirmed = true
+        };
+
+        var testUser3 = new Author
+        {
+            Id = "e2e-test-user-anonymize",
+            UserName = E2ETestUsernameForAnonymizeUser,
+            NormalizedUserName = E2ETestUsernameForAnonymizeUser.ToUpperInvariant(),
+            Email = E2ETestEmailForAnonymizeUser,
+            NormalizedEmail = E2ETestEmailForAnonymizeUser.ToUpperInvariant(),
+            EmailConfirmed = true
+        };
         testUser.PasswordHash = new PasswordHasher<Author>().HashPassword(testUser, E2ETestPassword);
+        testUser2.PasswordHash = new PasswordHasher<Author>().HashPassword(testUser2, E2ETestPasswordForDeletionUser);
+        testUser3.PasswordHash = new PasswordHasher<Author>().HashPassword(testUser3, E2ETestPasswordForAnonymizeUser);
         context.Authors.Add(testUser);
+        context.Authors.Add(testUser2);
+        context.Authors.Add(testUser3);
         context.SaveChanges();
     }
 
@@ -56,5 +88,14 @@ public abstract class MockDatabaseSetup : PageTest
         }
 
         throw new DirectoryNotFoundException("Could not find src/Bison.Razor");
+    }
+
+    protected async Task LoginAsync(string email, string password)
+    {
+        await Page.GotoAsync(BaseUrl + "/Identity/Account/Login");
+        await Page.GetByLabel("Email").FillAsync(email);
+        await Page.GetByLabel("Password").FillAsync(password);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
+        await Expect(Page.Locator("#logout")).ToBeVisibleAsync();
     }
 }
