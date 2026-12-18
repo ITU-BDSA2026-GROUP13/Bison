@@ -31,7 +31,7 @@ public class PublicTimePageTest : MockDatabaseSetup
     {
         await Page.GotoAsync(BaseUrl);
 
-        await Page.Locator("#messagelist li").First
+        await Page.Locator("#messagelist li").Nth(2)
             .GetByRole(AriaRole.Link, new() { Name = "Nathan Sirmon" })
             .ClickAsync();
 
