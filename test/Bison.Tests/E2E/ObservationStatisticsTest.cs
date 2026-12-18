@@ -70,6 +70,7 @@ public class ObservationStatisticsTest : MockDatabaseSetup
         // Assert
         await Expect(table).ToBeVisibleAsync();
         await Expect(firstRow).ToBeVisibleAsync();
+        await Expect(firstRow).ToBeVisibleAsync();
     }
 
     [Fact]
