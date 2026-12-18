@@ -24,11 +24,15 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     [Fact]
     public async Task Can_Go_To_ObservationDetailPage_Through_URL()
     {
-        await Page.GotoAsync(BaseUrl + "/ob/3");
+        // Arrange
+        string finalUrl = BaseUrl + "/ob/3";
+
+        // Act
+        await Page.GotoAsync(finalUrl);
 
         var heading = Page.Locator("h2");
 
-
+        // Assert
         await Expect(Page).ToHaveURLAsync(BaseUrl + "/ob/3");
         await Expect(heading).ToBeVisibleAsync();
         await Expect(heading).ToHaveTextAsync("Observation");
@@ -46,10 +50,11 @@ public class ObservationDetailPageTest : MockDatabaseSetup
         //Act
         await userRedirectLink.ClickAsync();
 
+        var heading = Page.Locator("h2");
+
         //Assert
         await Expect(Page).ToHaveURLAsync(BaseUrl + "/obs/3");
 
-        var heading = Page.Locator("h2");
         await Expect(heading).ToBeVisibleAsync();
         await Expect(heading).ToHaveTextAsync("Wendell Ballan Observations");
     }
@@ -57,10 +62,13 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     [Fact]
     public async Task Does_Display_Observation()
     {
+        // Arrange
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
+        // Act
         var userRedirectLink =  Page.GetByRole(AriaRole.Link, new() {Name = "Wendell Ballan"}).First;
 
+        // Assert
         await Expect(userRedirectLink).ToHaveAttributeAsync("href", "/obs/3");
         await Expect(Page.GetByText("Large white heron in a wet meadow. Yellow bill, black legs.")).ToBeVisibleAsync();
     }
@@ -68,9 +76,13 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     [Fact]
     public async Task Does_Display_Proposals()
     {
+        // Arrange
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
+        // Act
         var proposals = Page.Locator("#proposalList");
+
+        // Assert
         await Expect(proposals).ToBeVisibleAsync();
         await Expect(proposals.Locator("li")).ToHaveCountAsync(2);
         await Expect(proposals.GetByText("Silkehejre")).ToBeVisibleAsync();
@@ -82,9 +94,13 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     [Fact]
     public async Task Does_Display_Comments()
     {
+        // Arrange
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
+        // Act
         var comments = Page.Locator("#commentList");
+
+        // Assert
         await Expect(comments).ToBeVisibleAsync();
         await Expect(comments.Locator("li")).ToHaveCountAsync(2);
         await Expect(comments.GetByText("Do you have a photo? Size is hard to judge at distance.")).ToBeVisibleAsync();
@@ -96,26 +112,39 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     [Fact]
     public async Task Does_Display_Missing_Text_On_Proposals()
     {
+        // Arrange
         await Page.GotoAsync(BaseUrl + "/ob/4");
 
+        // Act
         var missing_proposal_text = Page.Locator("em").First;
+
+        // Assert
         await Expect(missing_proposal_text).ToHaveTextAsync("There are no proposals so far.");
     }
 
     [Fact]
     public async Task Does_Display_Missing_Text_On_Comments()
     {
+        // Arrange
         await Page.GotoAsync(BaseUrl + "/ob/4");
 
-        var missing_proposal_text = Page.Locator("em").Nth(1);
-        await Expect(missing_proposal_text).ToHaveTextAsync("There are no comments so far.");
+        // Act
+        var missing_comment_text = Page.Locator("em").Nth(1);
+
+        // Assert
+        await Expect(missing_comment_text).ToHaveTextAsync("There are no comments so far.");
     }
 
     [Fact]
     public async Task DetailPage_With_Invalid_ObservationId()
     {
-        var response = await Page.GotoAsync(BaseUrl + "/ob/9999999999");
+        // Arrange
+        string invalidObservationId = "9999999999"; 
 
+        // Act
+        var response = await Page.GotoAsync(BaseUrl + "/ob/" + invalidObservationId);
+
+        // Assert
         Assert.NotNull(response);
         Assert.Equal(404, response.Status);
     }
@@ -123,35 +152,129 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     [Fact]
     public async Task Missing_ObservationId_Should_Redirect_To_PublicPage()
     {
+        // Arrange + Act
         await Page.GotoAsync(BaseUrl + "/ob");
 
+        // Assert
         await Expect(Page).ToHaveURLAsync(BaseUrl + "/obs");
-        
     }
+
+
+    //----- TESTs FOR OBSERVATION CREATION -----
+    [Fact]
+    public async Task Does_NOT_display_PostObservation_SubmitButton_When_Not_Logged_In()
+    {
+        // Arrange
+        await Page.GotoAsync(BaseUrl + "/obs");
+
+        // Act
+        var observationSubmitButton = Page
+            .Locator(".observationbox")
+            .GetByRole(AriaRole.Button, new() { Name = "Post Observation" });
+
+        // Assert
+        await Expect(observationSubmitButton).ToHaveCountAsync(0);
+    }
+
+    [Fact]
+    public async Task Does_display_PostObservation_SubmitButton_When_Logged_In()
+    {
+        // Arrange
+        await Login_To_Test_Account();
+        await Page.GotoAsync(BaseUrl + "/obs");
+
+        // Act
+        var observationSubmitButton = Page
+            .Locator(".observationbox")
+            .GetByRole(AriaRole.Button, new() { Name = "Post Observation" });
+
+        // Assert
+        await Expect(observationSubmitButton).ToBeVisibleAsync();
+    }
+    
+    [Fact]
+    public async Task Should_Add_Observation_On_Submit_Button()
+    {
+        //Arrange
+        await Login_To_Test_Account();
+        await Page.GotoAsync(BaseUrl + "/obs");
+
+        var taxonSelector = Page.Locator(".observationbox").Locator("#NewObservation_TaxonId");
+        await taxonSelector.SelectOptionAsync(new SelectOptionValue { Index = 1 });
+
+        var observationTextArea = Page.Locator(".observationbox").Locator("#NewObservation_ObservationText");
+        await observationTextArea.FillAsync("This is a test observation!");
+
+        var observationSubmitButton = Page
+            .Locator(".observationbox")
+            .GetByRole(AriaRole.Button, new() { Name = "Post Observation" });
+
+        var observations = Page.Locator("#messagelist");
+
+        //Act
+        await observationSubmitButton.ClickAsync();
+
+        //Assert
+        await Expect(observations).ToBeVisibleAsync();
+        await Expect(observations.GetByText("This is a test observation!")).ToBeVisibleAsync();
+        await Expect(observations.GetByRole(AriaRole.Link, new() { Name = E2ETestUsername })).ToBeVisibleAsync();
+    }
+
+    [Fact]
+    public async Task Should_Prevent_Addition_Of_Observation_When_Empty()
+    {
+        //Arrange
+        await Login_To_Test_Account();
+        await Page.GotoAsync(BaseUrl + "/obs");
+
+        var observationTextArea = Page.Locator(".observationbox").Locator("#NewObservation_ObservationText");
+        await observationTextArea.FillAsync("");
+
+        var observationSubmitButton = Page
+            .Locator(".observationbox")
+            .GetByRole(AriaRole.Button, new() { Name = "Post Observation" });
+
+
+        var observations = Page.Locator("#messagelist");
+
+        //Act
+        await observationSubmitButton.ClickAsync();
+
+        //Assert
+        await Expect(observations).ToBeVisibleAsync();
+        await Expect(observations.GetByRole(AriaRole.Link, new() { Name = E2ETestUsername })).Not.ToBeVisibleAsync();
+    }
+
 
     //----- TESTs FOR COMMENT CREATION -----
     [Fact]
     public async Task Does_NOT_display_PostComment_SubmitButton_When_Not_Logged_In()
     {
+        // Arrange
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
+        // Act
         var commentSubmitButton = Page
             .Locator("#commentInputBox")
             .GetByRole(AriaRole.Button, new() { Name = "Post Comment" });
 
+        // Assert
         await Expect(commentSubmitButton).ToHaveCountAsync(0);
     }
 
     [Fact]
     public async Task Does_display_PostComment_SubmitButton_When_Logged_In()
     {
+        // Arrange
         await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
+        // Act
         var commentSubmitButton = Page
             .Locator("#commentInputBox")
             .GetByRole(AriaRole.Button, new() { Name = "Post Comment" });
 
+        // Assert
         await Expect(commentSubmitButton).ToBeVisibleAsync();
     }
 
@@ -172,8 +295,9 @@ public class ObservationDetailPageTest : MockDatabaseSetup
         await Expect(commentSubmitButton).ToBeVisibleAsync();
         await commentSubmitButton.ClickAsync();
 
-        //Assert
         var comments = Page.Locator("#commentList");
+
+        //Assert
         await Expect(comments).ToBeVisibleAsync();
         await Expect(comments.Locator("li")).ToHaveCountAsync(3);
         await Expect(comments.GetByText("This is a test comment")).ToBeVisibleAsync();
@@ -188,7 +312,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
         var commentTextArea = Page.Locator("#commentInputBox").Locator("textarea");
-        await commentTextArea.FillAsync("This is a test comment!");
+        await commentTextArea.FillAsync("");
 
         //Act
         var commentSubmitButton = Page
@@ -203,31 +327,35 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     }
 
 
-
-
     //----- TESTs FOR PROPOSAL CREATION -----
     [Fact]
     public async Task Does_NOT_display_PostProposal_SubmitButton_When_Not_Logged_In()
     {
+        // Arrange
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
+        // Act
         var proposalSubmitButton = Page
             .Locator("#proposalInputBox")
             .GetByRole(AriaRole.Button, new() { Name = "Post Proposal" });
 
+        // Assert
         await Expect(proposalSubmitButton).ToHaveCountAsync(0);
     }
 
     [Fact]
     public async Task Does_display_PostProposal_SubmitButton_When_Logged_In()
     {
+        // Arrange
         await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
+        // Act
         var proposalSubmitButton = Page
             .Locator("#proposalInputBox")
             .GetByRole(AriaRole.Button, new() { Name = "Post Proposal" });
 
+        // Assert
         await Expect(proposalSubmitButton).ToBeVisibleAsync();
     }
 
@@ -248,8 +376,9 @@ public class ObservationDetailPageTest : MockDatabaseSetup
         await Expect(proposalSubmitButton).ToBeVisibleAsync();
         await proposalSubmitButton.ClickAsync();
 
-        //Assert
         var proposals = Page.Locator("#proposalList");
+
+        //Assert
         await Expect(proposals).ToBeVisibleAsync();
         await Expect(proposals.Locator("li")).ToHaveCountAsync(3);
         await Expect(proposals.GetByText("Amerikansk rørdrum")).ToBeVisibleAsync();
