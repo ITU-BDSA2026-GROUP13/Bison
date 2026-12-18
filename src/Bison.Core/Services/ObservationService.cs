@@ -4,7 +4,6 @@ using Bison.DTOs;
 
 using Interfaces;
 using Razor.Services.Interfaces;
-using Repository;
 using System.Security.Claims;
 
 public class ObservationService : IObservationService
