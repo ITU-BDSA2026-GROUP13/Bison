@@ -6,9 +6,6 @@ namespace Bison.Tests.E2E;
 [Collection("E2E")]
 public class UserTimelinePageTest : MockDatabaseSetup
 {
-    private readonly string BaseUrl = "http://localhost:5274"; // Currently http, due to paywright permissions. (UPDATE LATER)
-
-
     [Fact]
     public async Task Can_Go_To_UserTimelinePage_Through_URL()
     {

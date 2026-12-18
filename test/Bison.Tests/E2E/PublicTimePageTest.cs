@@ -8,8 +8,9 @@ namespace Bison.Tests.E2E;
 [Collection("E2E")]
 public class PublicTimePageTest : MockDatabaseSetup
 {
-    private readonly string BaseUrl = "http://localhost:5274/obs"; // Currently http, due to paywright permissions. (UPDATE LATER)
-
+    // "overrides" the one from MockDatabaseSetup since these tests uses /obs as baseUrl
+    private new readonly string BaseUrl = "http://localhost:5274/obs";
+    
     //Site Loader Test
     [Fact]
     public async Task PublicTimeline_Loads()

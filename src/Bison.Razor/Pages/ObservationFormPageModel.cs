@@ -29,6 +29,17 @@ public abstract class ObservationFormPageModel : PageModel
 
     protected abstract Task LoadPageDataAsync();
 
+    public static bool IsValidImage(string fileName, long length)
+    {
+        if (string.IsNullOrWhiteSpace(fileName) || length < 0 || length > MaxImageBytes)
+        {
+            return false;
+        }
+
+        var extension = Path.GetExtension(fileName).ToLowerInvariant();
+        return AllowedExtensions.Contains(extension);
+    }
+
     protected async Task LoadTaxonOptionsAsync()
     {
         var options = await taxonService.GetTaxonOptions();
@@ -54,7 +65,7 @@ public abstract class ObservationFormPageModel : PageModel
     }
 
     public async Task<IActionResult> OnPostAsync()
-{
+    {
     if (!(User.Identity?.IsAuthenticated ?? false))
     {
         return Forbid();
@@ -65,9 +76,9 @@ public abstract class ObservationFormPageModel : PageModel
     if (NewObservation.Image is { Length: > 0 })
     {
         var ext = Path.GetExtension(NewObservation.Image.FileName).ToLowerInvariant();
-        if (!AllowedExtensions.Contains(ext) || NewObservation.Image.Length > MaxImageBytes)
+        if (!IsValidImage(NewObservation.Image.FileName, NewObservation.Image.Length))
         {
-            ModelState.AddModelError("NewObservation.Image", "Only jpg or png, max 15 MB.");
+            ModelState.AddModelError("NewObservation.Image", "Only JPG, JPEG, or PNG images up to 15 MB are allowed.");
         }
 
         if (!ModelState.IsValid)
@@ -102,5 +113,17 @@ public abstract class ObservationFormPageModel : PageModel
     var authorId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
     await observationService.CreateObservation(NewObservation, authorId);
     return RedirectToPage();
-}
+    }
+
+    public static async Task<string> SaveImageAsync(IFormFile image, string directory)
+    {
+        var ext = Path.GetExtension(image.FileName).ToLowerInvariant();
+        var fileName = $"{Guid.NewGuid()}{ext}";   // never reuse the client's file name
+
+        Directory.CreateDirectory(directory);
+        await using var stream = System.IO.File.Create(Path.Combine(directory, fileName));
+        await image.CopyToAsync(stream);
+        return fileName;
+    }
+
 }

@@ -7,9 +7,6 @@ using Microsoft.Playwright.Xunit;
 [Collection("E2E")]
 public class LoginAndRegisterPageTest : MockDatabaseSetup
 {
-    private readonly string BaseUrl = "http://localhost:5274"; // Currently http, due to paywright permissions. (UPDATE LATER)
-
-
     // Short interaction tests
     [Fact]
     public async Task TestLoginButtonRedirectsToLogin()

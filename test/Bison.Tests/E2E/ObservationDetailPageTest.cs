@@ -11,8 +11,6 @@ namespace Bison.Tests.E2E;
 [Collection("E2E")]
 public class ObservationDetailPageTest : MockDatabaseSetup
 {
-    private readonly string BaseUrl = "http://localhost:5274"; // Currently http, due to paywright permissions. (UPDATE LATER)
-
 
     public async Task Login_To_Test_Account()
     {
@@ -267,8 +265,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     [Fact]
     public async Task Does_display_PostComment_SubmitButton_When_Logged_In()
     {
-        // Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
         // Act
@@ -284,7 +281,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     public async Task Should_Add_Comment_On_Submit_Button()
     {
         //Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
         var commentTextArea = Page.Locator("#commentInputBox").Locator("textarea");
@@ -310,7 +307,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     public async Task Should_Prevent_Addition_Of_Comment_When_Textarea_Empty()
     {
         //Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
         var commentTextArea = Page.Locator("#commentInputBox").Locator("textarea");
@@ -348,8 +345,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     [Fact]
     public async Task Does_display_PostProposal_SubmitButton_When_Logged_In()
     {
-        // Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
         // Act
@@ -365,7 +361,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     public async Task Should_Add_Proposal_On_Submit_Button()
     {
         //Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
         var taxonSelector = Page.Locator("#proposalInputBox").Locator("select");
@@ -391,7 +387,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     public async Task Should_Prevent_Addition_Of_Proposal_When_TaxonSelect_Empty()
     {
         //Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/ob/3");
 
         var taxonSelector = Page.Locator("#proposalInputBox").Locator("select");
