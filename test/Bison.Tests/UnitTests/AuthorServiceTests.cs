@@ -11,7 +11,7 @@ using Moq;
 public class AuthorServiceTests
 {
     [Fact]
-    public async Task GetAuthorById()
+    public async Task Get_Author_By_Id()
     {
         // Arrange
         var unitOfWork = MockIUnitOfWork.GetMock();
@@ -34,7 +34,7 @@ public class AuthorServiceTests
     }   
 
     [Fact]
-    public async Task DontGetAuthorById()
+    public async Task Check_Get_Author_By_ID_With_Wrong_ID()
     {
         // Arrange
         var unitOfWork = MockIUnitOfWork.GetMock();
