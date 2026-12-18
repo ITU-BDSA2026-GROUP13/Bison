@@ -21,13 +21,42 @@
                 <input class="form-control" asp-for="ObservationText"/>
                 <span asp-validation-for="ObservationText"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group" id="image-group">
                 <label asp-for="Image"></label>
                 <input class="form-control" asp-for="Image" accept="image/png, image/jpeg"/>
                 <span asp-validation-for="Image"></span>
             </div>
+            <div class="form-group" id="license-group" hidden>
+                <label asp-for="LicenseText">Image License</label>
+                <select class="form-select" asp-for="LicenseText" asp-items="Model.LicenseOptions">
+                    <option value="">Select Image License</option>
+                </select>
+                <span asp-validation-for="LicenseText"></span>
+            </div>
             <button type="submit" class="btn btn-primary">Opret</button>
         </form>
     </div>
+    
+    <script>
+        (() => {
+            const imageInput = document.querySelector("#image-group input[type=file]");
+            const licenseGroup = document.querySelector("#license-group");
+            const licenseSelect = licenseGroup.querySelector("select");
+            
+            function updateLicense() {
+                const hasImage = imageInput.files.length > 0;
+
+                licenseGroup.hidden = !hasImage;
+                licenseSelect.required = hasImage;
+
+                if (!hasImage) {
+                    licenseSelect.value = "";
+                }
+            }
+            
+            imageInput.addEventListener("change", updateLicense);
+            updateLicense();
+        })();
+    </script>
 }
     

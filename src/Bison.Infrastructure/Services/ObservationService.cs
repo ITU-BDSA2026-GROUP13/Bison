@@ -81,7 +81,8 @@ public class ObservationService : IObservationService
             Text = dto.ObservationText,
             Location = "",                    
             TimeStamp = DateTime.UtcNow,      
-            ImageFile = dto.ImageFile         
+            ImageFile = dto.ImageFile,
+            LicenseText = dto.LicenseText
         };
 
         await unitOfWork.observationRepo.CreateObservation(observation);
@@ -97,7 +98,8 @@ public class ObservationService : IObservationService
             o.Taxon.VernacularName ?? o.Taxon.dwc_TaxonID,
             o.Text,
             o.TimeStamp.ToString("yyyy-MM-dd HH:mm:ss"),
-            o.ImageFile
+            o.ImageFile,
+            o.LicenseText
             )).ToList();
     }
 }

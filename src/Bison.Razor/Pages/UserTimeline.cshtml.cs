@@ -25,6 +25,7 @@ public class UserTimelineModel : ObservationFormPageModel
     public async Task OnGetAsync()
     {
         await LoadTaxonOptionsAsync();
+        await LoadLicenseOptionsAsync();
         await LoadPageDataAsync();
     }
 

@@ -21,6 +21,7 @@ public class PublicModel : ObservationFormPageModel
     public async Task OnGetAsync()
     {
         await LoadTaxonOptionsAsync();
+        await LoadLicenseOptionsAsync();
         await LoadPageDataAsync();
     }
 

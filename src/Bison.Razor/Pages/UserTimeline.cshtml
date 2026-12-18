@@ -52,9 +52,15 @@
                     </p>
                     @if (!string.IsNullOrEmpty(ob.ImageFileString))
                     {
-                        <div class="observation-image-frame">
-                            <img src="/images/@ob.ImageFileString"
-                                 alt="Picture of the observed animal" />
+                        <div class="observation-image">
+                            <div class="observation-image-frame">
+                                <img src="/images/@ob.ImageFileString"
+                                     alt="Picture of the observed animal" />
+                            </div>
+                            @if (!string.IsNullOrEmpty(ob.ImageLicense))
+                            {
+                                <div class="observation-image-license">License: @ob.ImageLicense</div>
+                            }
                         </div>
                     }
                 </li>

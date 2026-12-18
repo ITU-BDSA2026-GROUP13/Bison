@@ -31,6 +31,10 @@
                 <img src="/images/@Model.Observation.ImageFileString"
                      alt="Picture of the observed animal" />
             </div>
+            @if (!string.IsNullOrEmpty(Model.Observation.ImageLicense))
+            {
+                <div class="observation-image-license">License: @Model.Observation.ImageLicense</div>
+            }
         }
     }
 </div>
