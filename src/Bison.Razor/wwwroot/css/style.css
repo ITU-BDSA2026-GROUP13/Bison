@@ -394,5 +394,8 @@ div.page ul.observations .observation-image .observation-image-frame {
 .observation-image-license {
     margin-top: 4px;
     color: #575757;
+}
+
+div.page ul.observations .observation-image-license {
     text-align: right;
 }
