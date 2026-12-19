@@ -103,6 +103,8 @@ public class AboutMe : PageModel
         this.ProposalData = await _proposalService.GetProposalsByAuthor(AuthorId);
     }
 
+    
+
     private async Task<IActionResult> DeleteAccountAsync(string authorId, bool deleteAll)
     {
         var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
