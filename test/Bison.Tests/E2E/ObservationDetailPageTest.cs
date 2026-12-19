@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.Playwright;
 using Microsoft.Playwright.Xunit;
+using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.EventHandlers;
 
 namespace Bison.Tests.E2E;
 
@@ -11,15 +12,6 @@ namespace Bison.Tests.E2E;
 [Collection("E2E")]
 public class ObservationDetailPageTest : MockDatabaseSetup
 {
-
-    public async Task Login_To_Test_Account()
-    {
-        await Page.GotoAsync(BaseUrl + "/Identity/Account/Login");
-        await Page.GetByLabel("Email").FillAsync(E2ETestEmail);
-        await Page.GetByLabel("Password").FillAsync(E2ETestPassword);
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
-        await Expect(Page.Locator("div.body #logout")).ToBeVisibleAsync();
-    }
 
     [Fact]
     public async Task Can_Go_To_ObservationDetailPage_Through_URL()
@@ -180,7 +172,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     public async Task Does_display_PostObservation_SubmitButton_When_Logged_In()
     {
         // Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/obs");
 
         // Act
@@ -196,7 +188,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
     public async Task Should_Add_Observation_On_Submit_Button()
     {
         //Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/obs");
 
         var taxonSelector = Page.Locator(".observationbox").Locator("#NewObservation_TaxonId");
@@ -217,14 +209,14 @@ public class ObservationDetailPageTest : MockDatabaseSetup
         //Assert
         await Expect(observations).ToBeVisibleAsync();
         await Expect(observations.GetByText("This is a test observation!")).ToBeVisibleAsync();
-        await Expect(observations.GetByRole(AriaRole.Link, new() { Name = E2ETestUsername })).ToBeVisibleAsync();
+        await Expect(observations.GetByRole(AriaRole.Link, new() { Name = E2ETestUsername, Exact = true })).ToBeVisibleAsync();
     }
 
     [Fact]
     public async Task Should_Prevent_Addition_Of_Observation_When_Empty()
     {
         //Arrange
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
         await Page.GotoAsync(BaseUrl + "/obs");
 
         var observationTextArea = Page.Locator(".observationbox").Locator("#NewObservation_ObservationText");
@@ -242,7 +234,7 @@ public class ObservationDetailPageTest : MockDatabaseSetup
 
         //Assert
         await Expect(observations).ToBeVisibleAsync();
-        await Expect(observations.GetByRole(AriaRole.Link, new() { Name = E2ETestUsername })).Not.ToBeVisibleAsync();
+        await Expect(observations.GetByRole(AriaRole.Link, new() { Name = E2ETestUsername, Exact = true })).Not.ToBeVisibleAsync();
     }
 
 

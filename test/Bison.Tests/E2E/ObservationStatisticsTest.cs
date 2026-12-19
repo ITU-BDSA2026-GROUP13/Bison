@@ -13,15 +13,6 @@ public class ObservationStatisticsTest : MockDatabaseSetup
 {
     private readonly string BaseUrl = "http://localhost:5274"; // Currently http, due to paywright permissions. (UPDATE LATER)
 
-    public async Task Login_To_Test_Account()
-    {
-        await Page.GotoAsync(BaseUrl + "/Identity/Account/Login");
-        await Page.GetByLabel("Email").FillAsync(E2ETestEmail);
-        await Page.GetByLabel("Password").FillAsync(E2ETestPassword);
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
-        await Expect(Page.Locator("div.body #logout")).ToBeVisibleAsync();
-    }
-
     [Fact]
     public async Task Can_Go_To_ObservationStatisticsPage_Through_URL()
     {
@@ -78,7 +69,7 @@ public class ObservationStatisticsTest : MockDatabaseSetup
     {
         // Arrange
         string finalPageUrl = BaseUrl + "/stats";
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
 
         // Act
         await Page.GetByRole(AriaRole.Button, new() { Name = "Statistics" }).ClickAsync();
@@ -100,7 +91,7 @@ public class ObservationStatisticsTest : MockDatabaseSetup
         var fiskehejreRow = table.Locator("tbody tr").Filter(new() { HasText = "Fiskehejre" });
         int countBefore = int.Parse(await fiskehejreRow.Locator("td").Nth(1).InnerTextAsync());
 
-        await Login_To_Test_Account();
+        await LoginAsync(E2ETestEmail, E2ETestPassword);
 
         await Page.GotoAsync(BaseUrl + "/obs");
 
