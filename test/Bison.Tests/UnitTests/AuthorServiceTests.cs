@@ -43,4 +43,11 @@ public class AuthorServiceTests
         // Assert
         Assert.Null(result);
     }
+
+    private static AuthorService createService()
+    {
+        var unitOfWork = MockIUnitOfWork.GetMock();
+        var authorService = new AuthorService(unitOfWork.Object);
+        return new AuthorService(unitOfWork.Object);
+    }
 }
