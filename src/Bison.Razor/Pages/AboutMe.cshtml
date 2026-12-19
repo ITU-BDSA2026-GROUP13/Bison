@@ -18,21 +18,23 @@
     <h1>About me</h1>
     
     <h2>Personal data </h2>
-    <ul>
-        @foreach (var property in Model.UserData!.GetType().GetProperties())
-        {
-            <li><b>@property.Name:</b> @property.GetValue(Model.UserData)</li>
-        }
+    <ul id="personal-data">
+        <li><b>Id:</b> @Model.UserData.Id</li>
+        <li><b>Username:</b> @Model.UserData.Username</li>
+        <li><b>Email:</b> @Model.UserData.Email</li>
+        <li><b>EmailConfirmed:</b> @Model.UserData.EmailConfirmed</li>
+        @if (Model.UserData.PhoneNumber != null) {<li><b>PhoneNumber:</b>@Model.UserData.PhoneNumber</li>}
+        @if (Model.UserData.PhoneNumber != null) {<li><b>PhoneNumberConfirmed:</b> @Model.UserData.PhoneNumberConfirmed</li>}
     </ul>
     <button type="button" id="forget-me-button">Forget Me!</button>
     <dialog id="forget-me-dialog">
         <h2>Forget your account?</h2>
         <p>Choose what should happen to your posts. THIS ACTION CANNOT BE UNDONE</p>
         <form method="post" asp-page-handler="DeleteEverything">
-            <button type="submit">Delete my account AND all my posts</button>
+            <button type="submit" id="forget-me-deletion">Delete my account AND all my posts</button>
         </form>
         <form method="post" asp-page-handler="AnonymizePosts">
-            <button type="submit">Delete my account and ANONYMIZE my posts</button>
+            <button type="submit" id="forget-me-anonymize">Delete my account and ANONYMIZE my posts</button>
         </form>
         <button type="button" id="forget-me-cancel">Cancel</button>
     </dialog>
@@ -59,14 +61,16 @@
                     </p>
                     @if (!string.IsNullOrEmpty(ob.ImageFileString))
                     {
-                        <div class="observation-image-frame">
-                            <img src="/images/@ob.ImageFileString"
-                                 alt="Picture of the observed animal" />
+                        <div class="observation-image">
+                            <div class="observation-image-frame">
+                                <img src="/images/@ob.ImageFileString"
+                                     alt="Picture of the observed animal" />
+                            </div>
+                            @if (!string.IsNullOrEmpty(ob.ImageLicense))
+                            {
+                                <div class="observation-image-license">License: @ob.ImageLicense</div>
+                            }
                         </div>
-                        @if (!string.IsNullOrEmpty(ob.ImageLicense))
-                        {
-                            <div class="observation-image-license">License: @ob.ImageLicense</div>
-                        }
                     }
                 </li>
             }
@@ -100,7 +104,7 @@
         <em>You have not made any comments</em>
     }
 
-    <h3>Proposals</h3>
+    <h2>Personal Proposals</h2>
     @* if there are proposals: a <ul> with a foreach; else an <em> message *@
     @if (Model.ProposalData.Any())
     {
