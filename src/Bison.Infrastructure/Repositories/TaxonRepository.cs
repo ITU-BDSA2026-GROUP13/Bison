@@ -1,7 +1,10 @@
-﻿namespace Bison.Repository;
+﻿namespace Bison.Infrastructure.Repositories;
 
 using Microsoft.EntityFrameworkCore;
-using DTOs;
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
+using Bison.Core.DTOs.Form;
+using Bison.Infrastructure.EFCore;
 
 public class TaxonRepository : ITaxonRepository
 {

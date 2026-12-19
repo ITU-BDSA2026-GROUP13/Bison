@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Bison.Razor.Pages;
 
-using Bison.DTOs;
-using Bison.Services.Interfaces;
+using Bison.Core.DTOs;
+using Bison.Core.IServices;
 using System.Security.Claims;
 
 public class UserTimelineModel : ObservationFormPageModel

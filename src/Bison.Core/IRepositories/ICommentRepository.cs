@@ -1,4 +1,6 @@
-﻿namespace Bison;
+﻿namespace Bison.Core.IRepositories;
+
+using Bison.Core.Entities;
 
 public interface ICommentRepository
 {
@@ -9,9 +11,6 @@ public interface ICommentRepository
     Task<List<Comment>> GetCommentsByObsId(long obsId);
 
     Task<List<Comment>> GetCommentsByAuthor(string authorId);
-
-    
-    Task UpdateComment(Comment comment);
 
     public Task DeleteAuthoredAsync(string authorId);
     

@@ -1,6 +1,9 @@
-﻿namespace Bison.Repository;
+﻿namespace Bison.Infrastructure.Repositories;
 
 using Microsoft.EntityFrameworkCore;
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
+using Bison.Infrastructure.EFCore;
 
 public class CommentRepository : ICommentRepository
 {
@@ -50,11 +53,6 @@ public class CommentRepository : ICommentRepository
         
         var response = await query.ToListAsync();
         return response;
-    }
-
-    public Task UpdateComment(Comment comment)
-    {
-        throw new NotImplementedException();
     }
 
     public async Task DeleteAuthoredAsync(string authorId)

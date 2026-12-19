@@ -1,6 +1,8 @@
-﻿namespace Bison.Services.Interfaces;
+﻿namespace Bison.Core.IServices;
 
-using DTOs;
+using Bison.Core.Entities;
+using Bison.Core.DTOs;
+using Bison.Core.DTOs.Form;
 
 public interface ITaxonService
 {

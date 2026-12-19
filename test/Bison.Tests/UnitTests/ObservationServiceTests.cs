@@ -1,6 +1,7 @@
 ﻿namespace Bison.Tests.UnitTests;
 
-using Bison.Services;
+using Bison.Core.Services;
+using Bison.Infrastructure.Services;
 using Bison.Tests.Mocks;
 
 public class ObservationServiceTests

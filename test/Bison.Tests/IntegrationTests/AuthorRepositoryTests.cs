@@ -2,7 +2,8 @@ namespace Bison.Tests.IntegrationTests;
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Repository;
+using Bison.Infrastructure.Repositories;
+using Bison.Infrastructure.EFCore;
 
 public class AuthorRepositoryTests : IDisposable
 {

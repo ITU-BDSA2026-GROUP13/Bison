@@ -1,5 +1,8 @@
 ﻿namespace Bison.Tests.Mocks;
 
+using Bison.Core.IRepositories;
+using Bison.Core.Entities; 
+
 using Moq;
 
 public class MockICommentRepository
@@ -39,11 +42,23 @@ public class MockICommentRepository
                 Text = "Bro. Crazy fugl",
                 TimeStamp = DateTime.Now,
                 Observation = observation
+            },
+            new Comment
+            {
+                PostId = 70,
+                Author = new Author {Id = "3", UserName = "Lars", Email = "Lars@Lars.dk"},
+                Text = "For my Amaricans Crazy bird",
+                TimeStamp = DateTime.Now,
+                Observation = observation
             }
         };
         var mock = new Mock<ICommentRepository>();
         mock.Setup(m => m.GetCommentsByObsId(It.IsAny<long>()))
             .ReturnsAsync((long id) => comments.Where(c => c.Observation.PostId == id).ToList());
+
+        mock.Setup(m => m.GetCommentsByAuthor(It.IsAny<string>()))
+        .ReturnsAsync((string authorId) =>
+            comments.Where(c => c.Author != null && c.Author.Id == authorId).ToList());
 
         mock.Setup(m => m.CreateComment(It.IsAny<Comment>())).Returns(Task.CompletedTask);
         return mock;

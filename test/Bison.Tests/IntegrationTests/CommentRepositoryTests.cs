@@ -2,7 +2,9 @@
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Repository;
+using Bison.Infrastructure.Repositories;
+using Bison.Infrastructure.EFCore;
+using Bison.Core.Entities;
 
 public class CommentRepositoryTests : IDisposable
 {
@@ -142,5 +144,67 @@ public class CommentRepositoryTests : IDisposable
         Assert.NotNull(result);
         Assert.Empty(result);
     }
-    
+
+    [Fact]
+    public async Task GetCommentsByAuthor()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new CommentRepository(context);
+
+        // Act
+        var comments = await repo.GetCommentsByAuthor(_data.AuthorC.Id);
+
+        // Assert
+        var comment = Assert.Single(comments);
+        Assert.Equal(_data.Comments[1].PostId, comment.PostId);
+        Assert.Equal("Great photo", comment.Text);
+    }
+
+    [Fact]
+    public async Task DeleteAuthoredAsync()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new CommentRepository(context);
+        var comment = _data.Comments[1];
+        Assert.Single(await repo.GetCommentsByAuthor(_data.AuthorC.Id));
+
+        // Act
+        await repo.DeleteAuthoredAsync(_data.AuthorC.Id);
+        await context.SaveChangesAsync();
+
+        // Assert
+        using var assertContext = CreateContext();
+        var deletedComment = await assertContext.Comments
+            .SingleOrDefaultAsync(c => c.PostId == comment.PostId);
+        Assert.Null(deletedComment);
+    }
+
+    [Fact]
+    public async Task AnonymizeAuthoredAsync()
+    {
+        // Arrange
+        using var context = CreateContext();
+        var repo = new CommentRepository(context);
+        var comment = _data.Comments[1];
+        var savedComment = await context.Comments
+            .Include(c => c.Author)
+            .SingleAsync(c => c.PostId == comment.PostId);
+        Assert.Equal(_data.AuthorC.Id, savedComment.AuthorId);
+        Assert.NotNull(savedComment.Author);
+
+        // Act
+        await repo.AnonymizeAuthoredAsync(_data.AuthorC.Id);
+        await context.SaveChangesAsync();
+
+        // Assert
+        using var assertContext = CreateContext();
+        var anonymizedComment = await assertContext.Comments
+            .Include(c => c.Author)
+            .SingleAsync(c => c.PostId == comment.PostId);
+        Assert.Null(anonymizedComment.AuthorId);
+        Assert.Null(anonymizedComment.Author);
+    }
+
 }

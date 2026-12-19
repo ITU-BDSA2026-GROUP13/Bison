@@ -1,4 +1,4 @@
-﻿namespace Bison;
+﻿namespace Bison.Core.Entities;
 
 using Microsoft.AspNetCore.Identity;
 using System.Collections.Generic;

@@ -1,4 +1,4 @@
-﻿namespace Bison;
+﻿namespace Bison.Core.Entities;
 
 using System.Collections.Generic;
 

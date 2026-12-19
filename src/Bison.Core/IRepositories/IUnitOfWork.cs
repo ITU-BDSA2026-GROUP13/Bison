@@ -1,4 +1,4 @@
-﻿namespace Bison;
+﻿namespace Bison.Core.IRepositories;
 
 public interface IUnitOfWork
 {

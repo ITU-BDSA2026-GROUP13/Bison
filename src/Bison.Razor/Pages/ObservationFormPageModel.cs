@@ -1,7 +1,7 @@
 ﻿namespace Bison.Razor.Pages;
 
-using Bison.DTOs;
-using Bison.Services.Interfaces;
+using Bison.Core.DTOs.Form;
+using Bison.Core.IServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;

@@ -1,4 +1,6 @@
-namespace Bison.Razor.Services.Interfaces;
+namespace Bison.Core.IServices;
+
+using Bison.Core.Entities;
 
 public interface IAuthorService
 {

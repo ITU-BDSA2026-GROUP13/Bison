@@ -1,11 +1,13 @@
 namespace Bison.Tests.IntegrationTests;
 
-using Bison.DTOs;
-using Bison.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Repository;
+using Bison.Infrastructure.EFCore;
+using Bison.Core.Services;
+using Bison.Infrastructure.Repositories;
+using Bison.Infrastructure.Services;
+using Bison.Core.DTOs.Form;
 
 public class ObservationServiceImageTests : IDisposable
 {

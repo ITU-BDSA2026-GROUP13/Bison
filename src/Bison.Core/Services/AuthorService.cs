@@ -1,6 +1,8 @@
-namespace Bison.Services;
+namespace Bison.Core.Services;
 
-using Razor.Services.Interfaces;
+using Bison.Core.IServices;
+using Bison.Core.Entities;
+using Bison.Core.IRepositories;
 
 public class AuthorService : IAuthorService
 {
