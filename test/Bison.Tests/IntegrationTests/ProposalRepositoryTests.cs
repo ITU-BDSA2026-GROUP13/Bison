@@ -2,9 +2,9 @@ namespace Bison.Tests.IntegrationTests;
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Repository;
-using Xunit.Abstractions;
-using Xunit.Sdk;
+using Bison.Infrastructure.Repositories;
+using Bison.Infrastructure.EFCore;
+using Bison.Core.Entities;
 
 public class ProposalRepositoryTests
 {

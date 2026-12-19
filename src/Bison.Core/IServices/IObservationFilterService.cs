@@ -1,6 +1,7 @@
-namespace Bison.Services.Interfaces;
+namespace Bison.Core.IServices;
 
 using System.Collections.Generic;
+using Bison.Core.Entities;
 
 public interface IObservationFilterService
 {

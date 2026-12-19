@@ -1,7 +1,8 @@
-﻿namespace Bison;
+﻿namespace Bison.Infrastructure.EFCore;
 
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Bison.Core.Entities;
 
 public class BisonDBContext : IdentityDbContext<Author>
 {

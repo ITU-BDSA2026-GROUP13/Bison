@@ -1,4 +1,4 @@
-﻿namespace Bison;
+﻿namespace Bison.Core.Entities;
 
 public class Comment : Post
 {

@@ -1,12 +1,12 @@
 namespace Bison.Tests.UnitTests;
 
-using System.Reflection;
-using Bison.Repository;
 using Bison.Tests.Mocks;
-using DTOs;
-using Microsoft.CodeAnalysis.Editing;
+using Bison.Core.DTOs.Form;
+using Bison.Core.DTOs;
+using Bison.Core.Services;
+using Bison.Core.Entities;
+using Bison.Core.IRepositories;
 using Moq;
-using Services;
 
 public class ProposalServiceTests
 {

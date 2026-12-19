@@ -2,7 +2,10 @@ namespace Bison.Tests;
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Bison.Repository;
+using Bison.Infrastructure.Repositories;
+using Bison.Infrastructure.EFCore;
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
 using Bison.Tests.IntegrationTests;
 using Xunit;
 

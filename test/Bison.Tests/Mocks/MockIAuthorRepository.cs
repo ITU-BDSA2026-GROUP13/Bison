@@ -1,5 +1,8 @@
 namespace Bison.Tests.Mocks;
 
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
+
 using Moq;
 
 public class MockIAuthorRepository

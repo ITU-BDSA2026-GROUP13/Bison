@@ -2,9 +2,9 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Bison.Razor.Pages;
 
-using Bison.Services.Interfaces;
-using Core.IServices;
-using DTOs;
+using Bison.Core.IServices;
+using Bison.Core.DTOs;
+using Bison.Core.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;

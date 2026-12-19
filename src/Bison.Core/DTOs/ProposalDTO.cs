@@ -1,4 +1,4 @@
-namespace Bison.DTOs;
+namespace Bison.Core.DTOs;
 
 
 public record ProposalDTO

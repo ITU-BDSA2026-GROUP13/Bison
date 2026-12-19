@@ -1,7 +1,7 @@
-﻿namespace Bison.Services.Interfaces;
+﻿namespace Bison.Core.IServices;
 
-using Bison.DTOs;
-using System.Security.Claims;
+using Bison.Core.DTOs;
+using Bison.Core.DTOs.Form;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 

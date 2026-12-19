@@ -2,7 +2,9 @@
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Repository;
+using Bison.Infrastructure.Repositories;
+using Bison.Infrastructure.EFCore;
+using Bison.Core.Entities;
 
 public class TaxonRepositoryTests
 {

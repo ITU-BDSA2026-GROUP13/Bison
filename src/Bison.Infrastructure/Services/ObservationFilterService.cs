@@ -1,7 +1,8 @@
-namespace Bison.Services;
+namespace Bison.Infrastructure.Services;
 
 using Dafny;
-using Bison.Services.Interfaces;
+using Bison.Core.IServices;
+using Bison.Core.Entities;
 
 public class ObservationFilterService : IObservationFilterService
 {

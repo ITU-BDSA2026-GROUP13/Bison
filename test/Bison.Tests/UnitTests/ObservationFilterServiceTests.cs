@@ -1,6 +1,7 @@
 namespace Bison.Tests.UnitTests;
 
-using Bison.Services;
+using Bison.Core.Entities;
+using Bison.Infrastructure.Services;
 
 public class ObservationFilterServiceTests
 {

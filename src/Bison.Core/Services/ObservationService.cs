@@ -1,10 +1,10 @@
-﻿namespace Bison.Services;
+﻿namespace Bison.Core.Services;
 
-using Bison.DTOs;
-
-using Interfaces;
-using Razor.Services.Interfaces;
-using System.Security.Claims;
+using Bison.Core.DTOs;
+using Bison.Core.DTOs.Form;
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
+using Bison.Core.IServices;
 
 public class ObservationService : IObservationService
 {

@@ -6,7 +6,7 @@
 
 
 //{:extern "Bison"} is reference to existing C# namespace (module).
-module {:extern "Bison"} BisonMod {
+module {:extern "Bison.Core.Entities"} BisonMod {
   class {:extern "Taxon"} Taxon { //amnd yes here it references Taxon in C#
     function {:extern "isSubTaxon"} isSubTaxon(ancestor: Taxon): bool
   }

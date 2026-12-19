@@ -1,9 +1,8 @@
 ﻿namespace Bison.Tests.UnitTests;
 
-using DTOs;
+using Bison.Core.Services;
+using Bison.Core.DTOs;
 using Mocks;
-using Moq;
-using Services;
 
 public class TaxonServiceTests
 {

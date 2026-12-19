@@ -1,4 +1,4 @@
-namespace Bison.DTOs;
+namespace Bison.Core.DTOs.Form;
 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ModelBinding;

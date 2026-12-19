@@ -1,7 +1,7 @@
-@using Bison
+@using Bison.Core.Entities
 
 @inject SignInManager<Author> SignInManager
-@model Bison.DTOs.CommentCreateDTO
+@model Bison.Core.DTOs.Form.CommentCreateDTO
 
 @if (SignInManager.IsSignedIn(User))
 {

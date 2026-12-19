@@ -9,11 +9,11 @@ using System;
 using System.Numerics;
 using System.Collections;
 [assembly: DafnyAssembly.DafnySourceAttribute(@"// dafny 4.11.0.0
-// Command-line arguments: translate cs FilterBy.dfy --include-runtime --solver-path C:\Users\ander\.vscode\extensions\dafny-lang.ide-vscode-3.5.4\out\resources\4.11.0\github\dafny\z3\bin\z3-4.12.1.exe -o FilterBy.cs
+// Command-line arguments: translate cs FilterBy.dfy --include-runtime --solver-path /usr/bin/z3 --output FilterBy.cs
 // FilterBy.dfy
 
 
-module {:extern ""Bison""} BisonMod {
+module {:extern ""Bison.Core.Entities""} BisonMod {
   class {:extern ""Taxon""} Taxon {
     function {:extern ""isSubTaxon""} isSubTaxon(ancestor: Taxon): bool
       decreases ancestor
@@ -5735,34 +5735,34 @@ internal static class FuncExtensions {
   }
 }
 // end of class FuncExtensions
-namespace Bison {
+namespace Bison.Core.Entities {
 
 
 
-} // end of namespace Bison
+} // end of namespace Bison.Core.Entities
 namespace FilterByModule {
 
   public partial class __default {
-    public static bool isValid(Bison.Taxon root, Bison.Observation ob)
+    public static bool isValid(Bison.Core.Entities.Taxon root, Bison.Core.Entities.Observation ob)
     {
       return ((ob).GetTaxon()).isSubTaxon(root);
     }
-    public static Dafny.ISequence<Bison.Observation> FilterBy(Bison.Taxon root, Dafny.ISequence<Bison.Observation> obs)
+    public static Dafny.ISequence<Bison.Core.Entities.Observation> FilterBy(Bison.Core.Entities.Taxon root, Dafny.ISequence<Bison.Core.Entities.Observation> obs)
     {
-      Dafny.ISequence<Bison.Observation> _0___accumulator = Dafny.Sequence<Bison.Observation>.FromElements();
+      Dafny.ISequence<Bison.Core.Entities.Observation> _0___accumulator = Dafny.Sequence<Bison.Core.Entities.Observation>.FromElements();
     TAIL_CALL_START: ;
       if ((new BigInteger((obs).Count)).Sign == 0) {
-        return Dafny.Sequence<Bison.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Observation>.FromElements());
+        return Dafny.Sequence<Bison.Core.Entities.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Core.Entities.Observation>.FromElements());
       } else if ((((obs).Select(BigInteger.Zero)).GetTaxon()).isSubTaxon(root)) {
-        _0___accumulator = Dafny.Sequence<Bison.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Observation>.FromElements((obs).Select(BigInteger.Zero)));
-        Bison.Taxon _in0 = root;
-        Dafny.ISequence<Bison.Observation> _in1 = (obs).Drop(BigInteger.One);
+        _0___accumulator = Dafny.Sequence<Bison.Core.Entities.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Core.Entities.Observation>.FromElements((obs).Select(BigInteger.Zero)));
+        Bison.Core.Entities.Taxon _in0 = root;
+        Dafny.ISequence<Bison.Core.Entities.Observation> _in1 = (obs).Drop(BigInteger.One);
         root = _in0;
         obs = _in1;
         goto TAIL_CALL_START;
       } else {
-        Bison.Taxon _in2 = root;
-        Dafny.ISequence<Bison.Observation> _in3 = (obs).Drop(BigInteger.One);
+        Bison.Core.Entities.Taxon _in2 = root;
+        Dafny.ISequence<Bison.Core.Entities.Observation> _in3 = (obs).Drop(BigInteger.One);
         root = _in2;
         obs = _in3;
         goto TAIL_CALL_START;
@@ -5773,12 +5773,12 @@ namespace FilterByModule {
 namespace WrappedFilterBy {
 
   public partial class __default {
-    public static Dafny.ISequence<Bison.Observation> WrappedFilter(Bison.Taxon root, Dafny.ISequence<Bison.Observation> obs)
+    public static Dafny.ISequence<Bison.Core.Entities.Observation> WrappedFilter(Bison.Core.Entities.Taxon root, Dafny.ISequence<Bison.Core.Entities.Observation> obs)
     {
-      Dafny.ISequence<Bison.Observation> filtered__obs = Dafny.Sequence<Bison.Observation>.Empty;
+      Dafny.ISequence<Bison.Core.Entities.Observation> filtered__obs = Dafny.Sequence<Bison.Core.Entities.Observation>.Empty;
       filtered__obs = FilterByModule.__default.FilterBy(root, obs);
-      if (!(Dafny.Helpers.Id<Func<Dafny.ISequence<Bison.Observation>, Bison.Taxon, bool>>((_0_filtered__obs, _1_root) => Dafny.Helpers.Quantifier<Bison.Observation>((_0_filtered__obs).UniqueElements, true, (((_forall_var_0) => {
-        Bison.Observation _2_ob = (Bison.Observation)_forall_var_0;
+      if (!(Dafny.Helpers.Id<Func<Dafny.ISequence<Bison.Core.Entities.Observation>, Bison.Core.Entities.Taxon, bool>>((_0_filtered__obs, _1_root) => Dafny.Helpers.Quantifier<Bison.Core.Entities.Observation>((_0_filtered__obs).UniqueElements, true, (((_forall_var_0) => {
+        Bison.Core.Entities.Observation _2_ob = (Bison.Core.Entities.Observation)_forall_var_0;
         if ((_2_ob) != null) {
           return !((_0_filtered__obs).Contains(_2_ob)) || (FilterByModule.__default.isValid(_1_root, _2_ob));
         } else {

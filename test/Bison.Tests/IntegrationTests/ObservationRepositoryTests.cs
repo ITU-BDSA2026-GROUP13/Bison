@@ -2,8 +2,9 @@
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
-using Repository;
+using Bison.Infrastructure.Repositories;
+using Bison.Core.Entities;
+using Bison.Infrastructure.EFCore;
 
 public class ObservationRepositoryTests : IDisposable
 {
