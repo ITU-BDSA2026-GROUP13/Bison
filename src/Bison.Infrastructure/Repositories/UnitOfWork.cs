@@ -1,4 +1,7 @@
-﻿namespace Bison.Repository;
+﻿namespace Bison.Infrastructure.Repositories;
+
+using Bison.Core.IRepositories;
+using Bison.Infrastructure.EFCore;
 
 public class UnitOfWork : IUnitOfWork
 {

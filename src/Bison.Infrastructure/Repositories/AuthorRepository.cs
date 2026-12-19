@@ -1,5 +1,8 @@
-namespace Bison.Repository;
+namespace Bison.Infrastructure.Repositories;
 
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
+using Bison.Infrastructure.EFCore;
 using Microsoft.EntityFrameworkCore;
 
 public class AuthorRepository : IAuthorRepository

@@ -1,7 +1,7 @@
 namespace Bison.Razor.Pages;
 
-using Bison.DTOs;
-using Bison.Services.Interfaces;
+using Bison.Core.DTOs;
+using Bison.Core.IServices;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 public class StatsModel : PageModel

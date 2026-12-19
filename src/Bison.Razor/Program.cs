@@ -1,13 +1,11 @@
-using Bison;
 using Bison.Core.IServices;
-using Bison.Razor.Services.Interfaces;
-using Bison.Repository;
-using Bison.Services;
-using Bison.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Data.Sqlite;
-using Microsoft.Extensions.Options;
-using Microsoft.AspNetCore.Identity;
+using Bison.Core.Entities;
+using Bison.Infrastructure.EFCore;
+using Bison.Core.IRepositories;
+using Bison.Infrastructure.Repositories;
+using Bison.Core.Services;
+using Bison.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 var dbPath = Environment.GetEnvironmentVariable("BISONDBPATH") ??

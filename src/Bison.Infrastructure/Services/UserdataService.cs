@@ -1,9 +1,10 @@
-namespace Bison.Services;
+namespace Bison.Infrastructure.Services;
 
-using Core.IServices;
-using DTOs;
+using Bison.Core.IServices;
+using Bison.Core.DTOs;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Identity;
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
 using Microsoft.Extensions.Logging;
 
 public class UserdataService : IUserDataService

@@ -1,4 +1,6 @@
 namespace Bison.Tests.IntegrationTests;
+using Bison.Core.Entities;
+using Bison.Infrastructure.EFCore;
 
 /*
  * A small, predictable data set for the repository integration tests.

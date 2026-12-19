@@ -1,7 +1,6 @@
 namespace Bison.Core.IServices;
 
 using DTOs;
-using Microsoft.AspNetCore.Identity;
 
 public interface IUserDataService
 {

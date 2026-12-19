@@ -1,6 +1,7 @@
-namespace Bison;
+namespace Bison.Core.IRepositories;
 
 using Microsoft.AspNetCore.Identity;
+using Bison.Core.Entities;
 
 public interface IUserDataRepository
 {

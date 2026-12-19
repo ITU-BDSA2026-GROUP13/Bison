@@ -1,8 +1,12 @@
 ﻿namespace Bison.Tests.UnitTests;
 
-using Bison.DTOs;
-using Bison.Services;
 using Bison.Tests.Mocks;
+using Bison.Core.DTOs.Form;
+using Bison.Core.Services;
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
+using Bison.Core.DTOs;
+
 using Moq;
 
 public class CommentServiceTests

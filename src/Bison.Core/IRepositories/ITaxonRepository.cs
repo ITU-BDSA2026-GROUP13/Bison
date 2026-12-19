@@ -1,6 +1,7 @@
-﻿namespace Bison;
+﻿namespace Bison.Core.IRepositories;
 
-using DTOs;
+using Bison.Core.Entities;
+using Bison.Core.DTOs.Form;
 
 public interface ITaxonRepository
 {

@@ -1,7 +1,10 @@
-﻿namespace Bison.Services;
+﻿namespace Bison.Core.Services;
 
-using Bison.DTOs;
-using Bison.Services.Interfaces;
+using Bison.Core.DTOs;
+using Bison.Core.DTOs.Form;
+using Bison.Core.IRepositories;
+using Bison.Core.IServices;
+using Bison.Core.Entities;
 
 public class ProposalService : IProposalService
 {

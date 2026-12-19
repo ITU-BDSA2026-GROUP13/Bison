@@ -1,6 +1,9 @@
-﻿namespace Bison.Repository;
+﻿namespace Bison.Infrastructure.Repositories;
 
 using Microsoft.EntityFrameworkCore;
+using Bison.Core.IRepositories;
+using Bison.Core.Entities;
+using Bison.Infrastructure.EFCore;
 
 public class ProposalRepository : IProposalRepository
 {

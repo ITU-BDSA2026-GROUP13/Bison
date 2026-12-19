@@ -3,8 +3,9 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Bison.Razor.Pages;
 
-using Bison.DTOs;
-using Bison.Services.Interfaces;
+using Bison.Core.DTOs;
+using Bison.Core.DTOs.Form;
+using Bison.Core.IServices;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Security.Claims;
 

@@ -1,4 +1,5 @@
-using Bison;
+using Bison.Infrastructure.EFCore;
+using Bison.Core.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;

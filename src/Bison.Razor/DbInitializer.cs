@@ -1,5 +1,5 @@
-using Bison;
-using System;
+using Bison.Core.Entities;
+using Bison.Infrastructure.EFCore;
 
 public static class DbInitializer
 {
