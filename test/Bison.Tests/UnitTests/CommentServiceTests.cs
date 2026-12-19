@@ -114,4 +114,19 @@ public class CommentServiceTests
         await Assert.ThrowsAsync<ArgumentException>(() => service.AddComment(observationId, authorId, commentDTO));
     }
     
+    [Fact]
+    public async Task GetCommentsByAuthor()
+    {
+        //Arrange
+        var unitOfWork = MockIUnitOfWork.GetMock();
+        var service = new CommentService(unitOfWork.Object);
+        string authorId = "3";
+        //Act
+        List<CommentDTO> result = await service.GetCommentsByAuthor(authorId);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(2, result.Count);
+        Assert.Equal("For my Amaricans Crazy bird", result[1].Text);
+    }
 }
