@@ -1,8 +1,10 @@
 namespace Bison.Tests.UnitTests;
 
-using DTOs;
-using Mocks;
-using Services;
+using Bison.Core.DTOs;
+using Bison.Core.Entities;
+using Bison.Core.IRepositories;
+using Bison.Infrastructure.Services;
+using Bison.Tests.Mocks;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;

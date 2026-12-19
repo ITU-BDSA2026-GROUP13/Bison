@@ -1,5 +1,7 @@
 namespace Bison.Tests.Mocks;
 
+using Bison.Core.Entities;
+using Bison.Core.IRepositories;
 using Moq;
 
 public class MockIUserDataRepository

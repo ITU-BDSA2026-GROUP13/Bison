@@ -6,7 +6,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
-using Repository;
+using Bison.Core.Entities;
+using Bison.Infrastructure.EFCore;
+using Bison.Infrastructure.Repositories;
 
 public class UserDataRepositoryTests : IDisposable
 {
