@@ -2,6 +2,8 @@
 
 using Bison.Services;
 using Bison.Tests.Mocks;
+using DTOs;
+using Moq;
 
 public class ObservationServiceTests
 {
@@ -64,7 +66,7 @@ public class ObservationServiceTests
         var result = await service.GetObservationByTaxonAndAuthorAndPage("MSTSNM:Arter:c68811f4-f785-ea11-aa77-501ac539d1e", "69");
         
         // Assert
-        Assert.Single(result);
+            Assert.Single(result);
         Assert.Equal(67, result[0].ObservationId);
     }
 
@@ -72,12 +74,20 @@ public class ObservationServiceTests
     public async Task GetObservationByTaxonAndAuthorAndPage_TaxonWithoutDanishName_UsesDwcTaxonId()
     {
         // Arrange
-        var service = CreateService();
-        string taxonId = "Anders"; // taxon2's dwc_TaxonID
-        string authorId = "69"; // author2, who owns observation 67
+        var observationRepo = MockIObservationRepository.GetMock();
+        var taxonRepo = MockITaxonRepository.GetMock();
 
+
+        Observation? observation67 = await observationRepo.Object.ReadObservation(67);
+        taxonRepo.Setup(t => t.GetTaxonById("Anders")).ReturnsAsync(observation67!.Taxon);
+
+        var unitOfWork = MockIUnitOfWork.GetMock();
+        unitOfWork.Setup(u => u.observationRepo).Returns(observationRepo.Object);
+        unitOfWork.Setup(u => u.taxonRepo).Returns(taxonRepo.Object);
+
+        var service = CreateService(unitOfWork);
         // Act
-        var result = await service.GetObservationByTaxonAndAuthorAndPage(taxonId, authorId);
+        var result = await service.GetObservationByTaxonAndAuthorAndPage("Anders", "69");
 
         // Assert
         var dto = Assert.Single(result);
@@ -85,6 +95,7 @@ public class ObservationServiceTests
         Assert.Equal("Anders", dto.TaxonName);
     }
     
+   
     
     // Tests GetObservationByTaxonAndPage
     [Fact]
@@ -148,13 +159,50 @@ public class ObservationServiceTests
         Assert.True(result.Count == 2);
         Assert.Equal("Mikkel", result[1].AuthorName);
     }
-    
+
+    [Fact]
+    public async Task AddObservation_successfully()
+    {
+        //Arrange
+        var observationRepo = MockIObservationRepository.GetMock();
+        var authorRepo = MockIAuthorRepository.GetMock();
+        var taxonRepo = MockITaxonRepository.GetMock();
+        var unitOfWork = MockIUnitOfWork.GetMock();
+        
+        
+        unitOfWork.Setup(u => u.observationRepo).Returns(observationRepo.Object);
+        unitOfWork.Setup(u => u.authorRepo).Returns(authorRepo.Object);
+        unitOfWork.Setup(u => u.taxonRepo).Returns(taxonRepo.Object);
+
+        var authorService = new AuthorService(unitOfWork.Object);
+        var taxonService = new TaxonService(unitOfWork.Object);
+        var obService = new ObservationService(unitOfWork.Object, new ObservationFilterService(), authorService, taxonService);
+
+        var ObDTO = new ObservationCreateDTO
+        {
+            TaxonId = "MSTSNM:Arter:c68811f4-f785-ea11-aa77-501ac539d1ea",
+            ObservationText = "TEST-Obs-DTO",
+            Image = null,
+            ImageFile = null
+            
+        };
+        
+        // Act
+        await obService.CreateObservation(ObDTO, "1");
+        
+        
+        //Assert
+        observationRepo.Verify(r => r.CreateObservation(It.Is<Observation>(o =>
+                o.Text == ObDTO.ObservationText)), Times.Once);
+
+    }
+            
     
     
     // Helper to create service
-    private static ObservationService CreateService()
+    private static ObservationService CreateService(Mock<IUnitOfWork>? unitOfWork = null)
     {
-        var unitOfWork = MockIUnitOfWork.GetMock();
+        unitOfWork ??= MockIUnitOfWork.GetMock();
         var authorService = new AuthorService(unitOfWork.Object);
         var taxonService = new TaxonService(unitOfWork.Object);
         return new ObservationService(unitOfWork.Object, new ObservationFilterService(), authorService, taxonService);

@@ -20,18 +20,4 @@ public class ObservationCreateDTO
 
 
     [BindNever] public IEnumerable<SelectListItem> TaxonOptions { get; set; } = new List<SelectListItem>();
-
-    /*
-   public record ObservationDTO(
-       long ObservationId,
-       string AuthorId,
-       string dwc_TaxonId,
-       string AuthorName,
-       string TaxonName,
-       string Text,
-       string TimeStamp,
-       IFormFile? mageUrl
-
-   );
-   */
 }

@@ -77,9 +77,9 @@ public class MockIObservationRepository
                 {"MSTSNM:Arter:c68811f4-f785-ea11-aa77-501ac539d1ea", 7}
             }
             );
-        
-        
-        
+
+        mock.Setup(m => m.CreateObservation(It.IsAny<Observation>())).Returns(Task.CompletedTask);
+
         return mock;
     }
 }
