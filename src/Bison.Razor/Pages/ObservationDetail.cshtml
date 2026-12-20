@@ -23,6 +23,10 @@
             </strong>
             @Model.Observation.Text
             <small>&mdash; @Model.Observation.TimeStamp</small>
+            <br>
+            <small>
+                <a href="/obs?taxonId=@Model.Observation.dwc_TaxonId"> - @Model.Observation.TaxonName</a>
+            </small>
         </p>
 
         @if (!string.IsNullOrEmpty(Model.Observation.ImageFileString))
