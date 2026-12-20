@@ -23,6 +23,19 @@ jobs:
         with:
           dotnet-version: '8.x'
 
+      - name: Install Z3
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes z3
+
+      - name: Verify and compile Dafny
+        working-directory: src/Bison.Infrastructure/Dafny
+        run: |
+          dotnet tool restore
+          Z3_PATH="$(command -v z3)"
+          dotnet tool run dafny -- verify FilterBy.dfy --solver-path "$Z3_PATH"
+          dotnet tool run dafny -- translate cs FilterBy.dfy --include-runtime --solver-path "$Z3_PATH" --output FilterBy.cs
+
       - name: Build with dotnet
         run: dotnet build --configuration Release
 
