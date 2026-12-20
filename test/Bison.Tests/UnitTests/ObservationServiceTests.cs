@@ -3,7 +3,10 @@
 using Bison.Core.Services;
 using Bison.Infrastructure.Services;
 using Bison.Tests.Mocks;
-using DTOs;
+using Core.DTOs;
+using Core.DTOs.Form;
+using Core.Entities;
+using Core.IRepositories;
 using Moq;
 
 public class ObservationServiceTests
@@ -153,7 +156,7 @@ public class ObservationServiceTests
         string authorId = "1";
 
         // Act
-        List<DTOs.ObservationDTO> result = await service.GetObservationByAuthor(authorId);
+        List<ObservationDTO> result = await service.GetObservationByAuthor(authorId);
 
         // Assert
         Assert.Equal("Mikkel", result[0].AuthorName);
