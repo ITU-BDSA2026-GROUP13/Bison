@@ -42,7 +42,17 @@ public class MockIObservationRepository
             Location = "Hos Lasse",
             TimeStamp = new DateTime(2026, 10, 17, 12, 0, 0)
         };
-        var observations = new List<Observation> { observation1, observation2 };
+
+        var observation3 = new Observation
+        {
+            PostId = 9,
+            Author = author1,
+            Taxon = taxon1,
+            Text = "Der en fugl igen",
+            Location = "Der hjemmeigen ",
+            TimeStamp = new DateTime(2026, 10, 18, 12, 0, 0)
+        };
+        var observations = new List<Observation> { observation1, observation2, observation3 };
         var taxons = new List<Taxon> { taxon1, taxon2 };
 
         var mock = new Mock<IObservationRepository>();
@@ -69,7 +79,9 @@ public class MockIObservationRepository
                 {"MSTSNM:Arter:c68811f4-f785-ea11-aa77-501ac539d1ea", 7}
             }
             );
-        
+
+        mock.Setup(m => m.CreateObservation(It.IsAny<Observation>())).Returns(Task.CompletedTask);
+
         return mock;
     }
 }
