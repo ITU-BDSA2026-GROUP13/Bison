@@ -64,14 +64,27 @@ public class ObservationServiceTests
     public async Task GetObservationByTaxonAndAuthorAndPage_ReturnsOnlyThatAuthorsObservations()
     {
         // Arrange
-        var service = CreateService();
+        var observationRepo = MockIObservationRepository.GetMock();
+        var taxonRepo = MockITaxonRepository.GetMock();
         
+        Observation? observation8 = await observationRepo.Object.ReadObservation(8);
+        string taxonId = observation8!.Taxon.dwc_TaxonID; // Tophejre
+        taxonRepo.Setup(t => t.GetTaxonById(taxonId)).ReturnsAsync(observation8.Taxon);
+
+        var unitOfWork = MockIUnitOfWork.GetMock();
+        unitOfWork.Setup(u => u.observationRepo).Returns(observationRepo.Object);
+        unitOfWork.Setup(u => u.taxonRepo).Returns(taxonRepo.Object);
+
+        var service = CreateService(unitOfWork);
+
         // Act
-        var result = await service.GetObservationByTaxonAndAuthorAndPage("MSTSNM:Arter:c68811f4-f785-ea11-aa77-501ac539d1e", "69");
-        
+        var result = await service.GetObservationByTaxonAndAuthorAndPage(taxonId, "1");
+
         // Assert
-            Assert.Single(result);
-        Assert.Equal(67, result[0].ObservationId);
+        Assert.Equal(2, result.Count);
+        Assert.All(result, dto => Assert.Equal("1", dto.AuthorId));
+        Assert.Equal(new long[] { 8, 9 }, result.Select(dto => dto.ObservationId));
+        Assert.DoesNotContain(result, dto => dto.ObservationId == 67);
     }
 
     [Fact]
