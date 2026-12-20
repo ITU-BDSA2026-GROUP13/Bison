@@ -26,14 +26,18 @@ builder.Services.AddDefaultIdentity<Author>(Options =>
         Options.Password.RequireUppercase = false;
     }).AddEntityFrameworkStores<BisonDBContext>();
 
-builder.Services.AddAuthentication()
-    .AddGitHub(options =>
+    var gitHubClientId = builder.Configuration["Authentication:GitHub:ClientId"];
+    var gitHubClientSecret = builder.Configuration["Authentication:GitHub:ClientSecret"];
+
+    var authentication = builder.Services.AddAuthentication();
+    if (!string.IsNullOrEmpty(gitHubClientId) && !string.IsNullOrEmpty(gitHubClientSecret)) 
     {
-        options.ClientId = 
-            builder.Configuration["Authentication:GitHub:ClientId"]!;
-        options.ClientSecret =
-            builder.Configuration["Authentication:GitHub:ClientSecret"]!;
-    });
+        authentication.AddGitHub(options => 
+        {
+        options.ClientId = gitHubClientId;
+        options.ClientSecret = gitHubClientSecret;
+        });
+    }
 
 // Add services to the container.
 builder.Services.AddRazorPages();

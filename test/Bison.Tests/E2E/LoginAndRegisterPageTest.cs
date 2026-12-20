@@ -96,6 +96,7 @@ public class LoginAndRegisterPageTest : MockDatabaseSetup
 
     // Github redirection (external source)
     [Fact]
+    [Trait("Category", "GitHub")]
     public async Task TestGithubRedirectionThroughLogin()
     {
         // Arrange
@@ -114,6 +115,7 @@ public class LoginAndRegisterPageTest : MockDatabaseSetup
     }
 
     [Fact]
+    [Trait("Category", "GitHub")]
     public async Task TestGithubRedirectionThroughRegister()
     {
          // Arrange
