@@ -1,4 +1,5 @@
 using Bison.Core.IServices;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Bison.Core.Entities;
 using Bison.Infrastructure.EFCore;
@@ -69,6 +70,9 @@ using (var scope = app.Services.CreateScope())
     using var context = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
     context.Database.Migrate();
     DbInitializer.SeedDatabase(context);
+
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<Author>>();
+    await DbInitializer.SeedLoginUsersAsync(userManager);
 }
 
 // Configure the HTTP request pipeline.

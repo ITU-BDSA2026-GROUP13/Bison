@@ -1,5 +1,6 @@
 using Bison.Core.Entities;
 using Bison.Infrastructure.EFCore;
+using Microsoft.AspNetCore.Identity;
 
 public static class DbInitializer
 {
@@ -523,6 +524,27 @@ public static class DbInitializer
             bisonContext.Authors.AddRange(authors);
             bisonContext.Posts.AddRange(posts);
             bisonContext.SaveChanges();
+        }
+    }
+    public static async Task SeedLoginUsersAsync(UserManager<Author> userManager)
+    {
+        await AddUserAsync(userManager, "Eduard", "edka@itu.dk", "123456");
+        await AddUserAsync(userManager, "Debasmita", "debloh@itu.dk", "password");
+    }
+
+    private static async Task AddUserAsync(
+        UserManager<Author> userManager, string userName, string email, string password)
+    {
+        // Runs on every startup, so skip users that already exist
+        if (await userManager.FindByEmailAsync(email) != null) return;
+
+        var user = new Author { UserName = userName, Email = email, EmailConfirmed = true };
+        var result = await userManager.CreateAsync(user, password);
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                $"Could not seed {email}: {string.Join(", ", result.Errors.Select(e => e.Description))}");
         }
     }
 }
