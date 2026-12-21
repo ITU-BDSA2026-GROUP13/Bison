@@ -22,6 +22,28 @@ header-includes:
   - \floatplacement{figure}{H}
   - \usepackage{caption}
   - \captionsetup[figure]{labelformat=empty}
+  - |
+    ```{=latex}
+    % Let long inline code names break after . _ / - and before capitals
+    \NewCommandCopy{\plaintexttt}{\texttt}
+    \ExplSyntaxOn
+    \tl_new:N \l_bison_code_tl
+    \cs_new_protected:Npn \bison_code:n #1 {
+      \tl_set:Nn \l_bison_code_tl {#1}
+      \regex_replace_all:nnN { ([./\-]|\c{_}) } { \1\c{allowbreak} } \l_bison_code_tl
+      \regex_replace_all:nnN { ([a-z])([A-Z]) } { \1\c{allowbreak}\2 } \l_bison_code_tl
+      \exp_args:NV \plaintexttt \l_bison_code_tl
+    }
+    \cs_new_eq:NN \bisoncode \bison_code:n
+    \ExplSyntaxOff
+    \DeclareRobustCommand{\texttt}[1]{\bisoncode{#1}}
+    % Smaller code blocks so long commands fit on one line; wrap any that do not
+    \usepackage{fvextra}
+    \RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\footnotesize,breaklines,breakanywhere}
+    % No syntax colours, since blue code looks like links
+    \newcommand{\plaincode}{\renewcommand{\textcolor}[3][]{##3}}
+    \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{fontsize=\footnotesize,formatcom=\plaincode,breaklines,commandchars=\\\{\}}
+    ```
 ---
 
 <style>
@@ -37,33 +59,13 @@ header-includes:
     They can still fully be read in the source version of this file, since they are in the square brackets of the image-links.
 -->
 
-# *Bison* Project Report
-
-**ITU BDSA 2026 Group 13**
-
-Jacob Bjerre Cordtz · jcor@itu.dk · github: [Lolmate2k](https://github.com/Lolmate2k)
-<br/>Mikkel Sylvest Jensen · msyj@itu.dk · github: [ZwagPoop21](https://github.com/ZwagPoop21)
-<br/>Anders Jackson Pedersen · ajpe@itu.dk · github: [Andersjape](https://github.com/Andersjape)
-<br/>Frederik Malling Thorsen · frmt@itu.dk · github: [frmt-itu](https://github.com/frmt-itu)
-<br/>Lasse Vinding · lasvi@itu.dk · github: [LasseSPFS](https://github.com/LasseSPFS)
-
-<div style="page-break-after: always; break-after: page;"></div>
-
-
-[TOC]
-
-<div style="page-break-after: always; break-after: page;"></div>
-
-
----
-
 ## 1 Design and Architecture of *Bison* 
 
 ### 1.1 Domain model
 
 Bison is a web app where users can post observations of birds, write comments and make proposals for these observations. [Figure 1.1.1](#1.1.1) shows the full domain model for Bison.
 
-![Figure 1.1.1: Domain model of Bison](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/domain-model-diagram.png){#1.1.1 width=100%}
+![Figure 1.1.1: Domain model of Bison](images/domain-model-diagram.png){#1.1.1 width=100%}
 
 
 An `Author` is a registered user, which inherits from `IdentityUser` in ASP\.NET, that provides the username, email and login data.
@@ -71,14 +73,14 @@ An `Author` is a registered user, which inherits from `IdentityUser` in ASP\.NET
 Authors write posts. `Post` is abstract, since each post is always an `Observation`, a `Comment` or a `Proposal`. An observation records a sighting of one `Taxon`. Other users can comment on it or propose a different taxon.
 
 Taxa form a hierarchy in which each taxon has at most one parent. This allows observations to be filtered by a taxon, including all of its subtaxa. 
-Each taxon also has a method `isSubTaxon(ancestor` that returns true if this taxon is `ancesto` itself or lies anywhere below it in the taxonomy. 
+Each taxon also has a method `isSubTaxon(ancestor)` that returns true if this taxon is `ancestor` itself or lies anywhere below it in the taxonomy. 
 
 Users who delete their account can either delete their posts or anonymize them. A post can therefore exist without an author, and comments and proposals can exist without an observation if that observation is deleted. For this reason, these relationships are modeled as associations rather than compositions.
 
 
 ### 1.2 Architecture — In the small<span id="section-1.2"></span>
 
-![Figure 1.2.1: Package diagram depicting how our web app fits into the Onion Architecture](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/Package-Onion-Diagram.png){#1.2.1 width=100%}
+![Figure 1.2.1: Package diagram depicting how our web app fits into the Onion Architecture](images/Package-Onion-Diagram.png){#1.2.1 height=80%}
 
 Each package lists the classes it contains. Dependency arrows between packages from different projects are generally are not drawn and  are instead implied by the project to project arrows. The exception are the subpackages of the `Bison.Tests` project, as arrows from each individual test package better show what that package tests.
 
@@ -161,7 +163,7 @@ The tests in `Bison.Tests.IntegrationTests` test the repositories found in `Biso
 
 Bison is hosted on Azure's App Service. [Figure 1.3.1](#1.3.1) shows the nodes involved and how they communicate.
 
-![Figure 1.3.1: Deployment diagram for Bison web app](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/Deployment-Diagram.png){#1.3.1 width=100%}
+![Figure 1.3.1: Deployment diagram for Bison web app](images/Deployment-Diagram.png){#1.3.1 width=100%}
 
 The deployment diagram is shown at the specification level, meaning it shows the types of the nodes rather than concrete instances of such types. It's worth mentioning that multiple clients can communicate with the server.
 
@@ -177,7 +179,7 @@ Bison also depends on a SQLite database, which is a single file `Bison.db` store
 
 To illustrate the use cases and journeys through the Bison application, we made a traditional use case diagram, as well as an activity digram of a user journey.
 
-![Figure 1.4.1: Use case diagram over Authorized and Unauthorized users](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/BisonUseCaseDiagram.png){#1.4.1 width=100%}
+![Figure 1.4.1: Use case diagram over Authorized and Unauthorized users](images/BisonUseCaseDiagram.png){#1.4.1 width=100%}
 
 Figure [1.4.1](#1.4.1) depicts the general functionality of the program, based on the authentication of the user. On all pages, the user will be able to interact with tabs, that redirect to all available elements. Lines from a user to a use case therefore indicate that the page is available and can be reached directly. 
 
@@ -196,8 +198,7 @@ Becoming an authorized user opens more opportunities for the user and unlocks th
 - The "Logout" page, taking you back to the unauthorized state. 
 
 
-![Figure 1.4.2: An Activity diagram of a users journey through the app](https://hackmd.io/_uploads/HkC5-lIW7l.png)
-{#1.4.2 width=100%}
+![Figure 1.4.2: An Activity diagram of a users journey through the app](images/User%20journey%20activity%20diagram.png){#1.4.2 width=100%}
 
 The diagram above, [Figure 1.4.2](#1.4.2), starts with the initial node, where the user enters the web app at the endpoint `/`. The user is met with the public observations page, where they can navigate through the observations, or browse to some of the other pages. To acces more activities, the user has to log in. If the user does not have an account, they must register first. When logged in the user can "Make Post"(Observation, Comment or Proposal) and "View My Page". This gives acces to two new pages,"My Posts" which shows all the users posts and "About me" which to comply with GDPR shows the personal information the web app has stored about them. The final thing, which limits what the user can do, is "Log off", which of course removes their rights to posting and viewing their About me page. The activity ends when the user closes the window.
 
@@ -206,7 +207,7 @@ The diagram above, [Figure 1.4.2](#1.4.2), starts with the initial node, where t
 
 The sequence of functionality and calls through Bison is a long pipeline through all three projects that our Bison program consists of.
 
-![Figure 1.5.1: Sequence diagram of a new user entering the web app at "/".](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/NewUserHTTPGetSequence.png){#1.5.1 width=100%}
+![Figure 1.5.1: Sequence diagram of a new user entering the web app at "/".](images/NewUserHTTPGetSequence.png){#1.5.1 width=100%}
 
 Each middleware can be summed up as executing some logic, calling the next middleware, awaiting that middleware's response (which can be nested), and performing logic on the response given.
 
@@ -231,7 +232,7 @@ The sequence below happens 4 times and is therefore shown as a loop.
 Bison short-circuits at the StaticFileMiddleware and does not run the rest of the code, as it has found what it needs and returns it.
 
 
-![Figure 1.5.2: Sequence diagram of the navigation between Azure and our internal program.](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/AzureNavigationSequence.png){#1.5.2 width=100%}
+![Figure 1.5.2: Sequence diagram of the navigation between Azure and our internal program.](images/AzureNavigationSequence.png){#1.5.2 width=100%}
 
 The previous [figure 1.5.1](#1.5.1) primarily visualizes the steps through our program, but leaves out details regarding the communication with Azure. This diagram expands on those steps, split into 3 segments: "Initial Redirection", "Internal Azure Request" and "Internal Azure Response".
 
@@ -242,7 +243,7 @@ The previous [figure 1.5.1](#1.5.1) primarily visualizes the steps through our p
 Look for references in [figure 1.5.1](#1.5.1) to pinpoint the exact location of each process.
 
 
-![Figure 1.5.3: Sequence diagram of functionality calls between Razor, Core and Infrastructure.](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/BisonPublicPageSequence.png){#1.5.3 width=100%}
+![Figure 1.5.3: Sequence diagram of functionality calls between Razor, Core and Infrastructure.](images/BisonPublicPageSequence.png){#1.5.3 width=100%}
 
 The sequence diagram in [figure 1.5.3](#1.5.3) is a detailed explanation of the short Bison lifeline in [figure 1.5.1](#1.5.1). The diagram depicts the sequence of calls through Bison's projects: ".Razor", ".Core" and ".Infrastructure". Each lifeline within the projects is responsible for a key part of the functionality and is called to perform its part of the chain. Continuing from [figure 1.5.1](#1.5.1), we left off with a call to the "PageActionInvoker". This starts the sequence:
 
@@ -274,6 +275,7 @@ The development process for stats follows the structure shown in [Figure 2.2.2](
 - The stats should be about the occurrence of birds.
 - The occurrence is measured from the observations.
 - Would be nice to have a order for the stats
+
 These were the requirements for stats, and each was checked off when it was met.
 3. Then a branch was created out of our main branch, because main already met all the requirements for getting the information we needed for the stats. Main is also the branch stats has to be merged into.
 4. The next step is committing the code. For this, there are some precautions that should be taken:
@@ -337,12 +339,12 @@ An activity diagrams illustrating `BuildEXE.yml` and `Build and deploy ASP.Net C
 
 #### Release workflow:
 
-![Figure 2.1.1: Activity diagram displaying release workflow](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/Release-Activity-Diagram.png){#2.1.1 width=100%}
+![Figure 2.1.1: Activity diagram displaying release workflow](images/Release-Activity-Diagram.png){#2.1.1 width=100%}
 
 
 #### Deployment workflow:
 
-![Figure 2.1.2: Activity diagram displaying deployment workflow](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/Deployment-Activity-Diagram.jpg){#2.1.2 width=100%}
+![Figure 2.1.2: Activity diagram displaying deployment workflow](images/Deployment-Activity-Diagram.jpg){#2.1.2 height=80%}
 
 
 #### How Bison is built, tested, released and deployed
@@ -368,7 +370,7 @@ Every workflow builds the code, verifies the Dafny filter code, runs the tests a
 ### 2.2 Team work
 
 
-![Figure 2.2.1: The project board right before hand-in](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/Project-board-Before-Handin.png){#2.2.1 width=100%}
+![Figure 2.2.1: The project board right before hand-in](images/Project-board-Before-Handin.png){#2.2.1 width=100%}
 
 
 [Figure 2.2.1](#2.2.1) shows our project board on GitHub right before hand-in. The following tasks are unresolved:
@@ -382,7 +384,7 @@ The following functionality is also incomplete, although it does not have an iss
 As far as we are aware, there are no mandatory features missing, meaning that our project is complete. We had a feature in our heads that would have been nice to have alongside the others, that issue #118 describes.
 
 
-![Figure 2.2.2: Activity diagram showing the flow from a new issue until it is merged into main](https://raw.githubusercontent.com/ITU-BDSA2026-GROUP13/Bison/refs/heads/docs/docs/images/Issue-to-Merge.png){#2.2.2 width=100%}
+![Figure 2.2.2: Activity diagram showing the flow from a new issue until it is merged into main](images/Issue-to-Merge.png){#2.2.2 width=100%}
 
 [Figure 2.2.2](#2.2.2) shows how a task moves from an issue to the main branch. New features are created as issues from our feature request template, which describes the task as a user story with acceptance criteria and a definition of done. New issues are added to the project board automatically with the status "Todo".
 
@@ -486,15 +488,15 @@ pwsh bin/Debug/net8.0/playwright.ps1 install --with-deps
 For being able to run GitHub related tests a few additional steps must be taken
 
 ##### Create a GitHub OAuth app 
-Go to github.com and navigate the following:
-Settings -> Developer Settings -> OAuth Apps - New OAth Apps
-Enter the following
-Application name: any name 
-Homepage URL: http://localhost:5274
-Authorization callback URL: http://localhost:5274/signin-github
-And press registar application.
-Save the Client Id some place.
-Press Generate a new client secret and save the secret.
+
+
+1. Go to github.com and navigate to Settings → Developer settings → OAuth Apps → New OAuth App.
+2. Enter the following:
+   - Application name: any name
+   - Homepage URL: `http://localhost:5274`
+   - Authorization callback URL: `http://localhost:5274/signin-github`
+3. Press Register application and save the client ID someplace.
+4. Press Generate a new client secret and save the secret.
 
 The URLs differ from the ones in section [2.3](#section-2.3), since the tests run against the E2E launch profile (http://localhost:5274) instead of the https profile.
 
@@ -503,7 +505,7 @@ Run the following 2 code blocks from src/Bison.Razor:
 ```
 dotnet user-secrets set "Authentication:GitHub:ClientId" "<your client id>"
 
-dotnet user-secrets set "Authentication:GitHub:ClientSecret" "<your client secret>
+dotnet user-secrets set "Authentication:GitHub:ClientSecret" "<your client secret>"
 ```
 
 And it should work.
